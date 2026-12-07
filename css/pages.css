@@ -1,0 +1,258 @@
+/* =========================================================
+   페이지별 섹션 — 모든 값은 style.css 의 공통 변수 사용
+   ========================================================= */
+
+/* ================= HOME ================= */
+.hero-home .hero-img{position:absolute;right:0;top:0;height:100%;width:62%;object-fit:cover;object-position:left center;
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 22%);mask-image:linear-gradient(to right,transparent 0%,#000 22%)}
+.hero-home .hero-logo{width:300px;height:auto;margin-bottom:40px}
+
+.solution{padding-bottom:0}
+.vessel{position:relative;margin-top:calc(var(--head-gap) * -0.5)}
+.vessel>img{width:100%;height:auto;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 14%,#000 70%,transparent 100%);
+          mask-image:linear-gradient(to bottom,transparent 0%,#000 14%,#000 70%,transparent 100%)}
+.vessel-labels{position:absolute;inset:0;left:50%;transform:translateX(-50%)}
+.v-label{position:absolute;width:240px;text-align:center}
+.v-label .pill{display:inline-block;padding:8px 28px;border:var(--line) solid var(--ink);border-radius:var(--radius-pill);
+  background:#fff;font-size:var(--fs-sm);font-weight:700;letter-spacing:.02em;margin-bottom:16px}
+.v-label .body{line-height:1.7}
+.v-left{left:var(--gutter);top:22%}
+.v-right{right:var(--gutter);top:48%}
+
+.video{position:relative;aspect-ratio:16/9;border-radius:var(--radius);overflow:hidden;background:#0E1626}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.features{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);margin-top:var(--head-gap);text-align:center}
+.features::before{content:"";position:absolute;left:0;right:0;top:calc(var(--icon-box)/2);height:var(--line);background:var(--orange)}
+.features li{position:relative;display:flex;flex-direction:column;align-items:center}
+.features .icon-box{margin-bottom:24px}
+.features h3{margin-bottom:8px}
+
+.prod-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.prod-card{display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:center}
+.prod-img{height:280px;border-radius:calc(var(--radius) - 8px);background:var(--tone);display:grid;place-items:center;overflow:hidden}
+.prod-img img{height:248px;width:auto;max-width:none;mix-blend-mode:multiply}
+.prod-txt h3{margin-bottom:12px}
+.prod-txt .body{margin-bottom:28px}
+
+.contact{text-align:center}
+
+/* ================= PRP UNI ================= */
+.hero-prp .bg{object-position:center 30%}
+
+.ind-wrap{display:grid;grid-template-columns:400px 1fr;gap:var(--gap);align-items:start}
+.ind-visual{position:sticky;top:calc(var(--header-h) + 40px)}
+.kit-card{height:640px;border-radius:var(--radius);background:var(--tone-grad);display:grid;place-items:center;overflow:hidden}
+.kit-card img{height:580px;width:auto;max-width:none;mix-blend-mode:multiply}
+.self-check{margin-top:var(--gap);display:flex;align-items:center;justify-content:center;gap:8px;height:56px;border-radius:var(--radius-pill);
+  border:var(--line) solid var(--orange);color:var(--orange);font-size:var(--fs-sm);font-weight:700;transition:.2s}
+.self-check svg{width:18px;height:18px}
+.self-check:hover{background:var(--orange);color:#fff}
+.ind-list{display:flex;flex-direction:column;gap:16px}
+.ind-card{display:flex;gap:32px;align-items:center;padding:28px var(--pad);transition:.2s}
+.ind-card:hover{border-color:#F3C6AE;box-shadow:0 12px 32px rgba(240,90,20,.08)}
+.ind-card .icon-box{background:var(--orange-soft)}
+.ind-no{display:block;font-size:var(--fs-xs);font-weight:800;color:var(--orange);letter-spacing:.06em;margin-bottom:2px}
+.ind-card h3{margin-bottom:6px}
+
+.p-steps{display:flex;align-items:flex-start;justify-content:space-between}
+.p-step{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center}
+.p-icon{position:relative;width:136px;height:136px;display:grid;place-items:center;margin-bottom:24px}
+.p-icon .icon-box{position:relative;z-index:1;box-shadow:0 10px 24px rgba(240,90,20,.25)}
+.ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ring .dash{fill:none;stroke:#B9AFAA;stroke-width:var(--line);stroke-dasharray:2 7}
+.ring .arc{fill:none;stroke:var(--orange);stroke-width:3;stroke-linecap:round}
+.ring{animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.ring{animation:none}}
+.p-no{font-size:var(--fs-lead);font-weight:800;color:var(--orange);margin-bottom:4px}
+.p-step h3{margin-bottom:16px}
+.p-bar{width:32px;height:var(--line);background:var(--orange);margin-bottom:16px}
+.p-arrow{flex:none;width:40px;height:40px;border-radius:50%;background:#fff;border:var(--line) solid var(--line-c);
+  display:grid;place-items:center;color:var(--orange);margin-top:48px}
+.p-arrow svg{width:18px;height:18px}
+
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+.why-card{display:flex;flex-direction:column}
+.why-img{height:240px;border-radius:calc(var(--radius) - 8px);background:var(--tone);display:grid;place-items:center;margin-bottom:32px;overflow:hidden}
+.why-img img{height:200px;width:auto;max-width:none;mix-blend-mode:multiply}
+.why-no{font-size:var(--fs-xs);font-weight:800;color:var(--orange);letter-spacing:.06em;margin-bottom:4px}
+.why-card h3{margin-bottom:12px}
+
+/* ================= CELL MOVER ================= */
+.hero-cm .container{flex-direction:row;align-items:center;justify-content:space-between}
+.cm-title{font-family:"Times New Roman","Noto Serif KR",serif;font-size:96px;line-height:1;font-weight:700;letter-spacing:-0.01em;color:var(--orange);margin-bottom:24px}
+.cm-sub{font-size:32px;line-height:1.4;font-weight:700;letter-spacing:-0.025em;margin-bottom:16px}
+.cm-hero-txt{flex:none}
+.cm-title{white-space:nowrap}
+.cm-hero-visual{position:relative;flex:none;width:min(640px,48vw);height:min(640px,48vw);display:grid;place-items:center;margin-right:-20px}
+.cm-hero-visual::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#fff 52%,rgba(255,255,255,.85) 60%,rgba(255,255,255,0) 71%)}
+.cm-hero-img{position:relative;height:calc(min(640px,48vw) * .86);width:auto;max-width:none;mix-blend-mode:multiply}
+
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+.feat-card .icon-box{margin-bottom:32px}
+.feat-card h3{margin-bottom:12px}
+.cm-note{text-align:right;margin-top:16px}
+
+.parts-wrap{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.parts-img{display:grid;place-items:center;padding:24px}
+.pi{position:relative;height:560px;aspect-ratio:3/4}
+.pi img{width:100%;height:100%;object-fit:contain}
+.mk{position:absolute;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:var(--orange);color:#fff;
+  font-size:var(--fs-sm);font-weight:800;display:grid;place-items:center;box-shadow:0 0 0 6px rgba(240,90,20,.18)}
+.parts-list h3{margin-bottom:24px}
+.parts-list li{display:grid;grid-template-columns:36px 140px 1fr;gap:16px;align-items:center;padding:20px 0;border-top:var(--line) solid var(--line-c)}
+.parts-list li:last-child{border-bottom:var(--line) solid var(--line-c)}
+.parts-list .num{width:36px;height:36px;border-radius:50%;background:var(--orange-soft);color:var(--orange);font-size:var(--fs-sm);font-weight:800;display:grid;place-items:center}
+.parts-list b{font-size:var(--fs-body);font-weight:700}
+
+.how-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.how-card{display:grid;grid-template-columns:220px 1fr;gap:32px;align-items:center}
+.how-img{position:relative;height:220px;border-radius:calc(var(--radius) - 8px);background:var(--tone);overflow:hidden;display:grid;place-items:center}
+.how-img>img:first-child{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply}
+.how-img .dial{position:absolute;left:10px;bottom:10px;width:64px;height:64px;border-radius:50%;background:#fff;border:var(--line) solid var(--line-c);padding:4px}
+.step{display:block;font-size:var(--fs-lead);font-weight:800;color:var(--orange);letter-spacing:.02em;margin-bottom:8px}
+.how-txt b{color:var(--ink)}
+.how-txt .warn{display:block;margin-top:10px;padding:10px 14px;border-radius:12px;background:#FFF1EA;color:#C2410C;font-size:var(--fs-sm);font-weight:600}
+.how-cta{grid-template-columns:1fr;background:var(--tone-grad);border-color:#F3D3C4}
+.how-cta h3{margin-bottom:8px}
+.how-cta .body{margin-bottom:24px}
+
+.spec-wrap{display:grid;grid-template-columns:400px 1fr;gap:var(--gap)}
+.spec-img{display:grid;place-items:center;background:var(--tone-grad);border:0}
+.spec-img img{height:420px;width:auto;mix-blend-mode:multiply}
+.spec-table table{width:100%;border-collapse:collapse}
+.spec-table th,.spec-table td{text-align:left;padding:20px 0;border-bottom:var(--line) solid var(--line-c);font-size:var(--fs-body)}
+.spec-table tr:first-child th,.spec-table tr:first-child td{border-top:var(--line) solid var(--ink)}
+.spec-table th{width:180px;font-weight:700;color:var(--ink)}
+.spec-table td{color:var(--body)}
+
+.cau-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);align-items:stretch}
+.cau-card .icon-box{margin-bottom:32px}
+.cau-card h3{margin-bottom:20px}
+.cau-card li{padding:16px 0;border-top:var(--line) solid var(--line-c)}
+.cau-card li b{display:block;font-size:var(--fs-sm);font-weight:700;color:var(--ink);margin-bottom:4px}
+
+/* ---------- 반응형 ---------- */
+@media (max-width:1100px){
+  .prod-grid,.why-grid,.feat-grid,.cau-grid,.how-grid,.parts-wrap,.spec-wrap{grid-template-columns:1fr}
+  .ind-wrap{grid-template-columns:1fr}
+  .ind-visual{position:static}
+  .kit-card{height:420px}
+  .p-steps{flex-wrap:wrap;gap:40px}.p-arrow{display:none}.p-step{flex:1 1 40%}
+  .v-label{width:200px}
+  .hero-home .hero-img{width:70%;opacity:.6}
+  .cm-hero-visual{height:60%;opacity:.5;position:absolute;right:0}
+}
+@media (max-width:760px){
+  .features{grid-template-columns:1fr}.features::before{display:none}
+  .prod-card,.how-card{grid-template-columns:1fr}
+  .vessel-labels{display:none}
+  .cm-title{font-size:56px}.cm-sub{font-size:24px}
+}
+
+/* ================= v02 수정 ================= */
+/* HOME — 혈관 라벨: 좌측 가이드 좌측정렬 / 우측 가이드 우측정렬 */
+.v-label{width:auto}
+.v-left{left:var(--gutter);text-align:left}
+.v-right{right:var(--gutter);text-align:right}
+.v-label .body{color:var(--ink)}
+/* HOME — 유니 한눈에 보기 */
+.glance-title{display:inline-flex;align-items:center;gap:24px}
+.glance-title::before,.glance-title::after{content:"";width:80px;height:var(--line);background:var(--orange)}
+.glance-title .ko{position:relative;color:var(--orange);font-weight:800}
+.glance-title .ko i{position:absolute;right:-10px;top:2px;width:8px;height:8px;border-radius:50%;background:#E5242B}
+.glance-en{margin-top:12px;font-size:var(--fs-lead);font-weight:600;letter-spacing:.02em;color:var(--muted)}
+.hero-home .bg{object-position:right center}
+
+/* PRP — 키트: 배경 제거 + 자연스러운 그림자 */
+.kit-card{position:relative;background:none;height:640px;align-content:end;padding-bottom:40px}
+.kit-card img{height:540px;mix-blend-mode:multiply;position:relative;z-index:1}
+.kit-shadow{position:absolute;left:50%;bottom:28px;width:220px;height:36px;transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(60,30,20,.28) 0%,rgba(60,30,20,.12) 45%,rgba(60,30,20,0) 72%);filter:blur(2px)}
+/* PRP — 적응증 카드 마우스오버: 밝은 오렌지 */
+.ind-card{cursor:default;transition:background .25s,border-color .25s,color .25s,box-shadow .25s}
+.ind-card .icon-box{transition:background .25s,color .25s}
+.ind-card:hover{background:#FF7A2E;border-color:#FF7A2E;box-shadow:0 16px 36px rgba(255,122,46,.28)}
+.ind-card:hover h3,.ind-card:hover .body,.ind-card:hover .ind-no{color:#fff}
+.ind-card:hover .icon-box{background:#fff;color:#FF7A2E}
+/* PRP — 프로세스 아이콘 이미지 */
+.p-icon .icon-box.pic{box-shadow:0 10px 24px rgba(0,0,0,.12)}
+.p-icon .icon-box.pic img{mix-blend-mode:normal}
+
+/* CELL MOVER — 히어로 */
+.hero-cm .bg{object-position:center top}
+.hero-cm .container{flex-direction:column;align-items:center;justify-content:flex-start;padding-top:120px;text-align:center}
+.hero-cm .cm-title{font-size:96px;margin-bottom:20px}
+.cm-line{width:88px;height:2px;background:var(--orange);margin-bottom:20px}
+.hero-cm .cm-sub{font-size:var(--fs-lead);font-weight:500;line-height:1.7;color:#333;margin-bottom:40px}
+.hero-cm .btn-row{justify-content:center}
+/* CELL MOVER — LIGHT / RICH PRP */
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);margin-top:var(--gap)}
+.mode-card{position:relative;border-radius:var(--radius);overflow:hidden;background:#332E2B;color:#fff}
+.mode-card>img{width:100%;height:auto}
+.mode-txt{position:absolute;left:8%;top:7%;width:50%}
+.mode-title{font-size:44px;line-height:1.1;font-weight:800;letter-spacing:-0.01em}
+.mode-sub{font-size:var(--fs-body);font-weight:600;margin-top:8px}
+.mode-bar{display:block;width:20px;height:2px;background:#fff;margin:20px 0}
+.mode-body{font-size:var(--fs-sm);line-height:1.75;color:rgba(255,255,255,.88)}
+.mode-cap{position:absolute;left:6%;bottom:8.5%;width:58%;padding:14px 20px;border-radius:12px;
+  background:linear-gradient(90deg,rgba(255,255,255,.16),rgba(255,255,255,.04));font-size:var(--fs-sm);line-height:1.6;color:rgba(255,255,255,.9)}
+/* CELL MOVER — 제품 구성: 돋보기 + 번호 연동 */
+.pi{cursor:zoom-in}
+.lens{position:absolute;width:200px;height:200px;border-radius:50%;pointer-events:none;opacity:0;transform:translate(-50%,-50%);
+  border:var(--line) solid var(--orange);box-shadow:0 12px 32px rgba(0,0,0,.18);background-repeat:no-repeat;background-color:#fff;transition:opacity .15s;z-index:2}
+.pi.zoom .lens{opacity:1}
+.mk{z-index:3;cursor:pointer;transition:transform .2s,background .2s}
+.mk.on{transform:translate(-50%,-50%) scale(1.2);background:#FF7A2E}
+.parts-list li{transition:background .2s,color .2s;padding-left:12px;padding-right:12px;border-radius:12px;cursor:pointer}
+.parts-list li.on{background:#FF7A2E;border-color:transparent}
+.parts-list li.on b,.parts-list li.on .sm{color:#fff}
+.parts-list li.on .num{background:#fff;color:#FF7A2E}
+/* CELL MOVER — 사용 방법 (IFU STEP 이미지) */
+.how-img{background:#fff;border:var(--line) solid var(--line-c)}
+.how-img>img:first-child{object-fit:contain;padding:16px;mix-blend-mode:normal}
+.how-img .dial{width:72px;height:72px;padding:0;object-fit:cover}
+@media (max-width:1100px){.mode-grid{grid-template-columns:1fr}}
+.video-poster{position:absolute;inset:0;display:block}
+.video-poster img{width:100%;height:100%;object-fit:cover}
+.video iframe{z-index:1}
+
+/* ================= v03 수정 ================= */
+.btn .kk{width:26px;height:26px;border-radius:50%;background:#FDE7DC;color:var(--orange);display:grid;place-items:center;flex:none;margin-left:-14px}
+.btn .kk svg{width:15px;height:15px}
+.v-left{top:28%}.v-right{top:64%}
+/* PRP 선택 이유 카드: 마우스오버 시 살짝 확대 */
+.why-card{transition:transform .25s,box-shadow .25s,border-color .25s}
+.why-card:hover{transform:scale(1.03);border-color:#F3C6AE;box-shadow:0 20px 44px rgba(240,90,20,.12)}
+.kit-card{height:600px}
+/* PRP 의료기기 정보 */
+.badges{display:flex;gap:8px;justify-content:center;margin-top:20px}
+.badges span{padding:6px 16px;border-radius:var(--radius-pill);border:var(--line) solid var(--orange);color:var(--orange);font-size:var(--fs-xs);font-weight:700;background:#fff}
+.dev-table table{width:100%;border-collapse:collapse}
+.dev-table th,.dev-table td{text-align:left;padding:18px 16px;border-bottom:var(--line) solid var(--line-c);font-size:var(--fs-sm);vertical-align:top}
+.dev-table tr:first-child th,.dev-table tr:first-child td{border-top:var(--line) solid var(--ink)}
+.dev-table th{width:150px;font-weight:700;color:var(--ink);background:#FFF9F6}
+.dev-table td{color:var(--body)}
+.dev-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--gap);margin-top:var(--gap)}
+.dev-card .icon-box{margin-bottom:24px}
+.dev-card h3{margin-bottom:16px}
+.dev-lead{margin-bottom:8px;line-height:1.65;color:var(--body)}
+.dev-sub{margin-top:16px;font-weight:700;color:var(--ink)}
+.dev-card li{position:relative;padding:10px 0 10px 16px;border-top:var(--line) solid var(--line-c);font-size:var(--fs-sm);line-height:1.65;color:var(--body)}
+.dev-card li::before{content:"";position:absolute;left:2px;top:21px;width:5px;height:5px;border-radius:50%;background:var(--orange)}
+/* CELL MOVER 히어로: 좌 제품 / 우 텍스트 */
+.hero-cm .container{flex-direction:row;align-items:center;justify-content:center;gap:64px;padding-top:0;text-align:left}
+.cm-hero-prod{height:min(520px,62%);width:auto;max-width:none;filter:drop-shadow(0 30px 30px rgba(60,30,10,.18))}
+.hero-cm .cm-hero-txt{flex:none}
+.hero-cm .btn-row{justify-content:flex-start}
+/* CELL MOVER 턴어라운드 / 사용 전·후 */
+.turn-card{margin-top:var(--gap);display:grid;place-items:center;padding:48px var(--pad)}
+.turn-card img{width:100%;max-width:960px;height:auto}
+.mode-tag{display:inline-block;padding:6px 16px;border-radius:var(--radius-pill);background:var(--orange);color:#fff;font-size:var(--fs-sm);font-weight:700;margin-bottom:16px}
+.mode-txt{top:6%}
+/* 제품 구성 하단 주석 / 제품 사양 이미지 박스 흰색 */
+.parts .cm-note{text-align:right;margin-top:16px}
+.spec-img{background:#fff;border:var(--line) solid var(--line-c)}
+.spec-img img{mix-blend-mode:normal}
+@media (max-width:1100px){.dev-grid{grid-template-columns:1fr}.hero-cm .container{gap:24px}.cm-hero-prod{height:44%}}

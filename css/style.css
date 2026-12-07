@@ -1,0 +1,174 @@
+/* =========================================================
+   REV-MED · PRP UNI / CELL MOVER  — 공통 디자인 시스템
+   기준 해상도 1920px
+   ========================================================= */
+
+@font-face{font-family:"Pretendard";font-weight:400;font-display:swap;src:url(../assets/fonts/Pretendard-Regular.woff2) format("woff2")}
+@font-face{font-family:"Pretendard";font-weight:500;font-display:swap;src:url(../assets/fonts/Pretendard-Medium.woff2) format("woff2")}
+@font-face{font-family:"Pretendard";font-weight:600;font-display:swap;src:url(../assets/fonts/Pretendard-SemiBold.woff2) format("woff2")}
+@font-face{font-family:"Pretendard";font-weight:700;font-display:swap;src:url(../assets/fonts/Pretendard-Bold.woff2) format("woff2")}
+@font-face{font-family:"Pretendard";font-weight:800;font-display:swap;src:url(../assets/fonts/Pretendard-ExtraBold.woff2) format("woff2")}
+
+:root{
+  /* 레이아웃 */
+  --container: 1200px;      /* 콘텐츠 폭 → 1920px 화면에서 좌우 여백 각 360px */
+  --gutter: 40px;           /* 화면이 좁을 때 최소 좌우 여백 */
+  --header-h: 80px;
+  --hero-h: 800px;          /* 최상단 메인 이미지 1920 × 800 (2.4 : 1) */
+  --sec-py: 140px;          /* 단락(섹션) 상하 여백 */
+  --head-gap: 64px;         /* 섹션 제목 → 콘텐츠 간격 */
+  --gap: 24px;              /* 카드 사이 간격 */
+  --pad: 40px;              /* 카드 안쪽 여백 */
+
+  /* 형태 */
+  --radius: 24px;           /* 카드·이미지·영상 라운딩 */
+  --radius-pill: 999px;     /* 버튼·라벨 */
+  --line: 1px;              /* 모든 라인 */
+  --icon-box: 80px;         /* 아이콘 원 */
+  --icon: 36px;             /* 아이콘 그림 */
+
+  /* 컬러 */
+  --orange: #F05A14;
+  --orange-soft: #FDE7DC;
+  --ink: #161616;
+  --body: #4B4B4B;
+  --muted: #8C8C8C;
+  --line-c: #EDE1DB;
+  --tone: #FCF4F1;          /* 전체 톤 (메인 히어로 배경 계열) */
+  --tone-grad: linear-gradient(115deg,#FDF6F4 0%,#FBECE7 55%,#F8E2DB 100%);
+  --footer: #231814;
+
+  /* 타이포 (px / pt) */
+  --fs-h1: 56px;   /* 42pt  히어로 대제목 */
+  --fs-h2: 44px;   /* 33pt  섹션 대제목 */
+  --fs-h3: 24px;   /* 18pt  카드 소제목 */
+  --fs-lead: 20px; /* 15pt  리드 문장 */
+  --fs-body: 18px; /* 13.5pt 본문 */
+  --fs-sm: 16px;   /* 12pt  보조 본문·라벨 */
+  --fs-xs: 14px;   /* 10.5pt 푸터·주석 */
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--header-h)}
+body{font-family:"Pretendard",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  color:var(--ink);font-size:var(--fs-body);line-height:1.75;letter-spacing:-0.01em;word-break:keep-all;
+  -webkit-font-smoothing:antialiased;background:#fff}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+
+.container{width:100%;max-width:calc(var(--container) + var(--gutter)*2);margin:0 auto;padding:0 var(--gutter)}
+.section{padding:var(--sec-py) 0}
+.section.tone{background:var(--tone)}
+.section.tone-grad{background:var(--tone-grad)}
+
+/* ---------- 타이포 ---------- */
+h1,.h1{font-size:var(--fs-h1);line-height:1.3;font-weight:700;letter-spacing:-0.025em}
+h2,.h2{font-size:var(--fs-h2);line-height:1.35;font-weight:700;letter-spacing:-0.025em}
+h3,.h3{font-size:var(--fs-h3);line-height:1.45;font-weight:700;letter-spacing:-0.02em}
+.lead{font-size:var(--fs-lead);line-height:1.7;color:var(--body);font-weight:500}
+.body{font-size:var(--fs-body);color:var(--body)}
+.sm{font-size:var(--fs-sm);line-height:1.7;color:var(--body)}
+.em{color:var(--orange)}
+.note{font-size:var(--fs-xs);color:var(--orange);font-weight:500}
+
+/* 섹션 머리: 아이브로우 → 대제목 → 리드 */
+.sec-head{text-align:center;margin-bottom:var(--head-gap)}
+.eyebrow{display:inline-flex;align-items:center;gap:20px;font-size:var(--fs-sm);font-weight:700;
+  letter-spacing:.08em;color:var(--orange);text-transform:uppercase;margin-bottom:16px}
+.eyebrow::before,.eyebrow::after{content:"";width:48px;height:var(--line);background:var(--orange)}
+.sec-head .lead{margin-top:20px}
+.brand-mark{display:inline-flex;align-items:center;gap:32px;margin-bottom:24px}
+.brand-mark::before,.brand-mark::after{content:"";width:120px;height:var(--line);background:var(--orange)}
+.brand-mark img{height:64px;width:auto}
+.brand-mark .ko{font-size:64px;line-height:1;font-weight:800;letter-spacing:-0.04em;color:var(--ink);position:relative}
+.brand-mark .ko i{position:absolute;right:-14px;top:-6px;width:12px;height:12px;border-radius:50%;background:#E5242B}
+
+/* ---------- 버튼 ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:56px;padding:0 32px;
+  border-radius:var(--radius-pill);font-size:var(--fs-sm);font-weight:700;transition:.2s;border:var(--line) solid transparent;white-space:nowrap}
+.btn svg{width:18px;height:18px}
+.btn-primary{background:var(--orange);color:#fff}
+.btn-primary:hover{background:#D94C0B}
+.btn-line{background:#fff;color:var(--ink);border-color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:#fff}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap}
+
+/* ---------- 아이콘 원 (전 페이지 공통) ---------- */
+.icon-box{width:var(--icon-box);height:var(--icon-box);border-radius:50%;flex:none;display:grid;place-items:center;
+  background:var(--orange-soft);color:var(--orange)}
+.icon-box svg{width:var(--icon);height:var(--icon)}
+.icon-box.line{background:#fff;border:var(--line) solid var(--orange)}
+.icon-box.solid{background:var(--orange);color:#fff}
+.icon-box img{width:100%;height:100%;border-radius:50%;mix-blend-mode:multiply}
+
+/* ---------- 카드 ---------- */
+.card{background:#fff;border:var(--line) solid var(--line-c);border-radius:var(--radius);padding:var(--pad)}
+
+/* ---------- 헤더 ---------- */
+.header{position:sticky;top:0;z-index:50;height:var(--header-h);background:rgba(255,255,255,.94);
+  backdrop-filter:blur(12px);border-bottom:var(--line) solid var(--line-c)}
+.header .container{height:100%;display:flex;align-items:center;justify-content:space-between}
+.h-brand{display:flex;align-items:center;gap:16px}
+.h-brand .logo{height:30px;width:auto}
+.h-brand .div{width:var(--line);height:18px;background:#CFCFCF}
+.h-brand .rev{font-size:var(--fs-xs);font-weight:800;letter-spacing:.06em}
+.gnb{display:flex;gap:56px;position:absolute;left:50%;transform:translateX(-50%)}
+.gnb a{font-size:var(--fs-sm);font-weight:600;color:#333;position:relative;display:block;line-height:80px}
+.gnb a.on,.gnb a:hover{color:var(--orange)}
+.gnb a.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--orange)}
+.talk-btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px 0 8px;border-radius:var(--radius-pill);
+  background:var(--orange);color:#fff;font-size:var(--fs-xs);font-weight:700}
+.talk-btn .talk{background:#FEE500;color:#3A1D1D;border-radius:var(--radius-pill);font-size:10px;font-weight:800;padding:4px 7px;line-height:1}
+
+/* ---------- 히어로 (전 페이지 동일 1920×800) ---------- */
+.hero{position:relative;height:min(var(--hero-h), max(560px, 41.667vw));overflow:hidden;background:var(--tone-grad)}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .container{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center}
+.hero .kicker{display:flex;align-items:center;gap:16px;font-size:var(--fs-xs);font-weight:800;letter-spacing:.06em;margin-bottom:24px}
+.hero .kicker::after{content:"";width:120px;height:var(--line);background:#9A9A9A}
+.hero h1{margin:0 0 20px}
+.hero .lead{margin-bottom:40px}
+
+/* ---------- INFORMATION (PRP UNI · CELL MOVER 공통) ---------- */
+.info-sub{font-size:var(--fs-sm);color:var(--body);margin-top:8px}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.info-card{display:flex;align-items:center;gap:32px;border-color:#F3C6AE;transition:.2s}
+.info-card:hover{border-color:var(--orange);box-shadow:0 16px 40px rgba(240,90,20,.10);transform:translateY(-2px)}
+.info-card .txt{padding-left:32px;border-left:var(--line) solid var(--orange)}
+.info-card h3{display:flex;align-items:center;gap:8px}
+.info-card h3 svg{width:20px;height:20px;color:var(--orange)}
+.info-card p{margin-top:8px}
+
+/* ---------- 푸터 ---------- */
+.footer{background:var(--footer);color:#CFC6C2;padding:80px 0}
+.f-top{display:flex;gap:80px;align-items:flex-start;padding-bottom:40px;border-bottom:var(--line) solid rgba(255,255,255,.16)}
+.f-logo{height:28px;width:auto;margin-top:6px}
+.f-info{font-size:var(--fs-sm);line-height:2}
+.f-info b{color:#fff;font-weight:600;margin-right:10px}
+.f-info .sep{display:inline-block;width:var(--line);height:12px;background:rgba(255,255,255,.3);margin:0 14px}
+.f-info a:hover{color:#fff}
+.f-notice{padding-top:40px;font-size:var(--fs-xs);line-height:1.9}
+.f-notice h4{font-size:var(--fs-sm);color:#fff;font-weight:600;margin-bottom:12px}
+.f-notice li{position:relative;padding-left:14px}
+.f-notice li::before{content:"·";position:absolute;left:0}
+.f-copy{margin-top:24px;font-size:var(--fs-xs);color:#9C918C}
+
+/* ---------- 반응형 (기본: 데스크탑 1920) ---------- */
+@media (max-width:1100px){
+  :root{--sec-py:100px;--fs-h1:44px;--fs-h2:34px;--gutter:24px}
+  .gnb{gap:28px}
+  .info-grid{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  :root{--sec-py:72px;--fs-h1:34px;--fs-h2:28px;--fs-h3:20px;--fs-lead:17px;--fs-body:16px;--pad:28px;--head-gap:40px}
+  .gnb{display:none}
+  .f-top{flex-direction:column;gap:24px}
+}
+
+/* ---------- v02 추가 ---------- */
+.h-brand .logo{height:28px}
+.btn .kk{width:22px;height:22px;border-radius:6px;flex:none}
+.icon-box.pic{background:transparent;overflow:hidden}
+.icon-box.pic img{width:100%;height:100%;border-radius:50%;object-fit:cover;mix-blend-mode:multiply}
+.ind-card .icon-box svg{width:40px;height:40px}
