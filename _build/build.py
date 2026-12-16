@@ -138,7 +138,12 @@ SOLUTION = f'''<section class="section solution">
     </div>
   </div>
   <div class="vessel">
-    <img src="assets/img/home-vessel.jpg" alt="혈관 그래픽 위의 PRP UNI 키트와 CELL MOVER">
+    <div class="v-stage">
+      <img class="v-bg" src="assets/img/vessel-bg.jpg" alt="">
+      <canvas class="cells" aria-hidden="true"></canvas>
+    </div>
+    <img class="v-prod v-kit" src="assets/img/vessel-kit.png" alt="PRP UNI 키트">
+    <img class="v-prod v-cm" src="assets/img/vessel-cm.png" alt="CELL MOVER">
     <div class="container vessel-labels">
       <div class="v-label v-left"><span class="pill">PRP UNI</span><p class="body">자가혈에서 고농도의<br>재생 인자를 추출하는<br>PRP 시스템</p></div>
       <div class="v-label v-right"><span class="pill">CELL MOVER</span><p class="body">추출된 성분을 활성화해<br>치료 효율을 높이는<br>세포 처리 장비</p></div>
@@ -188,9 +193,8 @@ HOME = f'''
       <h2 class="glance-title"><span class="ko">유니<i></i></span> 한눈에 보기</h2>
       <p class="glance-en">UNI at a Glance on YouTube</p>
     </div>
-    <div class="video">
+    <div class="video" data-yt="De8Fbk84taU">
       <a class="video-poster" href="https://www.youtube.com/watch?v=De8Fbk84taU" target="_blank" rel="noopener" aria-label="유튜브에서 영상 보기"><img src="assets/img/video-poster.jpg" alt="PRP UNI 소개 영상"></a>
-      {VIDEO_IFRAME}
     </div>
     <ul class="features">
       <li><span class="icon-box line">{ic("target")}</span><h3>정밀한 분리</h3><p class="body">혈소판을 효율적으로 농축하여<br>고농도 PRP 확보</p></li>
@@ -293,7 +297,7 @@ PRP = f'''
   <div class="container">
     <div class="sec-head">
       <span class="eyebrow">PRODUCT INFORMATION</span>
-      <h2>제품 정보 및 사용 시 주의사항</h2>
+      <h2>제품 정보</h2>
       <p class="lead">PRP UNI는 식품의약품안전처 품목허가를 받은 의료기기입니다.</p>
       <div class="badges"><span>일회용</span><span>멸균의료기기</span><span>재사용금지</span></div>
     </div>
@@ -353,7 +357,7 @@ how_html = ""
 for i, (im, d, dial) in enumerate(HOW):
     dial_html = f'<img class="dial" src="assets/img/{dial}" alt="">' if dial else ""
     how_html += f'''
-      <article class="card how-card"><div class="how-img"><img src="assets/img/{im}" alt="STEP {i+1:02d}">{dial_html}</div>
+      <article class="card how-card"><div class="how-img"><img{' class="photo"' if i < 6 else ''} src="assets/img/{im}" alt="STEP {i+1:02d}">{dial_html}</div>
         <div class="how-txt"><span class="step">STEP {i+1:02d}</span><p class="body">{d}</p></div></article>'''
 how_html += f'''
       <article class="card how-card how-cta"><div class="how-txt"><span class="step">HELP</span>

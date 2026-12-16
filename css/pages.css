@@ -256,3 +256,24 @@
 .spec-img{background:#fff;border:var(--line) solid var(--line-c)}
 .spec-img img{mix-blend-mode:normal}
 @media (max-width:1100px){.dev-grid{grid-template-columns:1fr}.hero-cm .container{gap:24px}.cm-hero-prod{height:44%}}
+
+/* ================= v04 수정 ================= */
+/* CELL MOVER 사용 방법: 사진은 박스를 꽉 채워 좌측·하단이 잘려 보이지 않게 */
+.how-img>img.photo:first-child{object-fit:cover;padding:0}
+/* HOME 영상: 파일(file://)로 열면 유튜브가 임베드를 막아 오류가 나므로 포스터+재생 버튼만 표시 */
+.video-poster::after{content:"";position:absolute;left:50%;top:50%;width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:50%;
+  background:rgba(14,22,38,.62) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M8 5v14l11-7z'/%3E%3C/svg%3E") 54% 50%/40px no-repeat;transition:transform .2s}
+.video-poster:hover::after{transform:scale(1.08)}
+.video.is-live .video-poster{display:none}
+/* PRP UNI × CELL MOVER 솔루션: 혈관 배경 + 흐르는 세포 + 제품 */
+.vessel{aspect-ratio:1920/1100;overflow:hidden}
+.v-stage{position:absolute;inset:0;z-index:0;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 14%,#000 78%,transparent 100%);
+          mask-image:linear-gradient(to bottom,transparent 0%,#000 14%,#000 78%,transparent 100%)}
+.v-stage .v-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.v-stage canvas.cells{position:absolute;inset:0;width:100%;height:100%}
+.vessel>img.v-prod{position:absolute;z-index:1;width:auto;-webkit-mask-image:none;mask-image:none;
+  filter:drop-shadow(0 22px 22px rgba(60,16,16,.28))}
+.vessel>img.v-kit{left:39%;top:11%;height:66%;transform:translateX(-50%)}
+.vessel>img.v-cm{left:64%;top:23%;height:58%;transform:translateX(-50%)}
+.vessel-labels{z-index:2}
