@@ -32,7 +32,8 @@ def ic(name):
 
 def head(title, active):
     nav = [("index.html", "HOME", "home"), ("prp-uni.html", "PRP UNI", "prp"), ("cell-mover.html", "CELL MOVER", "cm")]
-    links = "".join(f'<a href="{h}"{" class=\"on\"" if k == active else ""}>{t}</a>' for h, t, k in nav)
+    on = ' class="on"'
+    links = "".join(f'<a href="{h}"{on if k == active else ""}>{t}</a>' for h, t, k in nav)
     return f'''<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -109,22 +110,26 @@ FOOT = '''
 </html>
 '''
 
-# ======================= HOME =======================
-ART = os.environ.get("ARTIFACT") == "1"
-VIDEO_IFRAME = "" if ART else '<iframe src="https://www.youtube.com/embed/De8Fbk84taU?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=De8Fbk84taU&amp;playsinline=1&amp;rel=0" title="PRP UNI 소개 영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'
-HOME = f'''
-<section class="hero hero-home">
-  <img class="bg" src="assets/img/home-hero-banner.jpg" alt="PRP UNI 키트와 CELL MOVER">
-  <div class="container">
-    <p class="kicker">REVMED · PRODUCT COLLECTION</p>
-    <img class="hero-logo" src="assets/img/logo-uni.png" alt="PRP UNI">
-    <h1>세포의 가능성을 다시,<br>더 건강한 오늘을 만듭니다.</h1>
-    <p class="lead">세포의 회복과 재생을 지원하는<br>안정적이고 효율적인 시술 환경을 제공합니다.</p>
-    <div class="btn-row"><a class="btn btn-primary" href="{KAKAO}" target="_blank" rel="noopener"><span class="kk">{ic("chat")}</span>도입 문의하기 {ic("chev")}</a></div>
-  </div>
-</section>
+# ---- 공통 섹션 (홈/PRP UNI 페이지 사이에서 위치를 옮겨 쓰는 영역) ----
+IND = [
+ ("족저근막염", "아침 첫걸음에 발뒤꿈치 통증이 반복된다면<br>족저근막염을 의심해 볼 수 있습니다."),
+ ("회전근개 건병증", "어깨를 움직일 때 통증과 힘 저하가 있다면<br>회전근개 건병증일 수 있습니다."),
+ ("상과염 (테니스·골프 엘보)", "팔꿈치 바깥 안쪽 통증이 반복된다면 상과염일 수 있습니다.<br>PRP는 손상된 힘줄의 회복을 돕고 통증을 줄일 수 있습니다."),
+ ("무릎 골관절염", "계단을 오르내릴 때 무릎 통증이 있으신가요?<br>PRP로 관절 내 염증을 완화하고 연골의 건강을 지켜줍니다."),
+ ("후각 기능 저하", "감염 후 또는 원인 이상의 후각 저하로 일상의 불편을 느끼고 계신가요?<br>PRP로 후각 기능 회복을 도울 수 있습니다."),
+ ("혈소판 풍부 혈장 안약 치료", "기존 치료에 반응하지 않는 난치성 안구표면 질환(안구건조증 등)에 대해<br>자가 PRP 안약으로 안구의 염증과 충혈 개선을 기대할 수 있습니다."),
+ ("난치성 얇은 자궁내막", "반복 착상 실패의 원인이 되는 얇은 자궁내막,<br>PRP로 두께와 수용성을 개선해 임신 가능성을 높일 수 있습니다."),
+]
+ICONS=["plantar-fasciitis","shoulder","elbow","knee","nose","eye","uterus"]
+import re as _re
+def svg(n):
+    t=open(os.path.join(ROOT,"assets/icons",n+".svg"),encoding="utf-8").read()
+    return _re.sub(r'width="\d+" height="\d+" ',"",t).replace("<svg ",'<svg aria-hidden="true" ',1)
+ind_html = "".join(f'''
+      <li class="card ind-card"><span class="icon-box">{svg(ICONS[i])}</span>
+        <div><span class="ind-no">{i+1:02d}</span><h3>{t}</h3><p class="body">{d}</p></div></li>''' for i, (t, d) in enumerate(IND))
 
-<section class="section solution">
+SOLUTION = f'''<section class="section solution">
   <div class="container">
     <div class="sec-head">
       <div class="brand-mark"><img src="assets/img/logo-uni.png" alt="PRP UNI"></div>
@@ -140,6 +145,42 @@ HOME = f'''
     </div>
   </div>
 </section>
+'''
+
+INDICATIONS = f'''<section class="section indications">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow">PRP UNI INDICATIONS</span>
+      <h2>PRP UNI로 기대할 수 있는 <span class="em">7가지</span> 치료 효과</h2>
+      <p class="lead">자가혈 유래 PRP의 회복력을 활용해<br>다양한 근골격계 질환부터 점막 재생까지, 폭넓은 치료 효과를 기대할 수 있습니다.</p>
+    </div>
+    <div class="ind-wrap">
+      <aside class="ind-visual">
+        <div class="kit-card"><img src="assets/img/prp-kit.jpg" alt="PRP UNI 키트"><span class="kit-shadow"></span></div>
+      </aside>
+      <ul class="ind-list">{ind_html}
+      </ul>
+    </div>
+  </div>
+</section>
+'''
+
+# ======================= HOME =======================
+ART = os.environ.get("ARTIFACT") == "1"
+VIDEO_IFRAME = "" if ART else '<iframe src="https://www.youtube.com/embed/De8Fbk84taU?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=De8Fbk84taU&amp;playsinline=1&amp;rel=0" title="PRP UNI 소개 영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'
+HOME = f'''
+<section class="hero hero-home">
+  <img class="bg" src="assets/img/home-hero-banner.jpg" alt="PRP UNI 키트와 CELL MOVER">
+  <div class="container">
+    <p class="kicker">REVMED · PRODUCT COLLECTION</p>
+    <img class="hero-logo" src="assets/img/logo-uni.png" alt="PRP UNI">
+    <h1>세포의 가능성을 다시,<br>더 건강한 오늘을 만듭니다.</h1>
+    <p class="lead">세포의 회복과 재생을 지원하는<br>안정적이고 효율적인 시술 환경을 제공합니다.</p>
+    <div class="btn-row"><a class="btn btn-primary" href="{KAKAO}" target="_blank" rel="noopener"><span class="kk">{ic("chat")}</span>도입 문의하기 {ic("chev")}</a></div>
+  </div>
+</section>
+
+{INDICATIONS}
 
 <section class="section glance">
   <div class="container">
@@ -200,24 +241,6 @@ HOME = f'''
 '''
 
 # ======================= PRP UNI =======================
-IND = [
- ("족저근막염", "아침 첫걸음에 발뒤꿈치 통증이 반복된다면<br>족저근막염을 의심해 볼 수 있습니다."),
- ("회전근개 건병증", "어깨를 움직일 때 통증과 힘 저하가 있다면<br>회전근개 건병증일 수 있습니다."),
- ("상과염 (테니스·골프 엘보)", "팔꿈치 바깥 안쪽 통증이 반복된다면 상과염일 수 있습니다.<br>PRP는 손상된 힘줄의 회복을 돕고 통증을 줄일 수 있습니다."),
- ("무릎 골관절염", "계단을 오르내릴 때 무릎 통증이 있으신가요?<br>PRP로 관절 내 염증을 완화하고 연골의 건강을 지켜줍니다."),
- ("후각 기능 저하", "감염 후 또는 원인 이상의 후각 저하로 일상의 불편을 느끼고 계신가요?<br>PRP로 후각 기능 회복을 도울 수 있습니다."),
- ("혈소판 풍부 혈장 안약 치료", "기존 치료에 반응하지 않는 난치성 안구표면 질환(안구건조증 등)에 대해<br>자가 PRP 안약으로 안구의 염증과 충혈 개선을 기대할 수 있습니다."),
- ("난치성 얇은 자궁내막", "반복 착상 실패의 원인이 되는 얇은 자궁내막,<br>PRP로 두께와 수용성을 개선해 임신 가능성을 높일 수 있습니다."),
-]
-ICONS=["plantar-fasciitis","shoulder","elbow","knee","nose","eye","uterus"]
-import re as _re
-def svg(n):
-    t=open(os.path.join(ROOT,"assets/icons",n+".svg"),encoding="utf-8").read()
-    return _re.sub(r'width="\d+" height="\d+" ',"",t).replace("<svg ",'<svg aria-hidden="true" ',1)
-ind_html = "".join(f'''
-      <li class="card ind-card"><span class="icon-box">{svg(ICONS[i])}</span>
-        <div><span class="ind-no">{i+1:02d}</span><h3>{t}</h3><p class="body">{d}</p></div></li>''' for i, (t, d) in enumerate(IND))
-
 STEPS = [("clip", "전문의 진료·평가", "치료 전, PRP의 적용 가능성과<br>환자 상태를 면밀히 검토합니다."),
          ("tube", "자가 혈액 채취", "환자의 혈액을<br>소량 채취합니다."),
          ("spin", "PRP 분리·조제", "원심분리를 통해<br>혈소판풍부혈장을 분리합니다."),
@@ -242,22 +265,7 @@ PRP = f'''
   <img class="bg" src="assets/img/prp-hero.jpg" alt="PRP UNI 키트와 세포 그래픽">
 </section>
 
-<section class="section indications">
-  <div class="container">
-    <div class="sec-head">
-      <span class="eyebrow">PRP UNI INDICATIONS</span>
-      <h2>PRP UNI로 기대할 수 있는 <span class="em">7가지</span> 치료 효과</h2>
-      <p class="lead">자가혈 유래 PRP의 회복력을 활용해<br>다양한 근골격계 질환부터 점막 재생까지, 폭넓은 치료 효과를 기대할 수 있습니다.</p>
-    </div>
-    <div class="ind-wrap">
-      <aside class="ind-visual">
-        <div class="kit-card"><img src="assets/img/prp-kit.jpg" alt="PRP UNI 키트"><span class="kit-shadow"></span></div>
-      </aside>
-      <ul class="ind-list">{ind_html}
-      </ul>
-    </div>
-  </div>
-</section>
+{SOLUTION}
 
 <section class="section tone process">
   <div class="container">
@@ -398,7 +406,7 @@ CM = f'''
     </div>
     <div class="feat-grid">{feat_html}
     </div>
-    <div class="card turn-card"><img src="assets/img/cm-turnaround.jpg" alt="CELL MOVER 측면·정면·후면 턴어라운드"></div>
+    <div class="card turn-card"><img src="assets/img/cm-turnaround.png" alt="CELL MOVER 측면·정면·후면 턴어라운드"></div>
     <div class="mode-grid">{mode_html}
     </div>
   </div>
