@@ -139,8 +139,9 @@ SOLUTION = f'''<section class="section solution">
   </div>
   <div class="vessel">
     <div class="v-stage">
-      <img class="v-bg" src="assets/img/vessel-cut.webp" alt="">
-      <canvas class="cells" aria-hidden="true"></canvas>
+      <video class="v-bg" autoplay muted loop playsinline preload="auto" poster="assets/vid/vessel-poster.jpg" aria-hidden="true">
+        <source src="assets/vid/vessel.webm" type="video/webm"><source src="assets/vid/vessel.mp4" type="video/mp4">
+      </video>
     </div>
     <img class="v-prod v-kit" src="assets/img/vessel-kit.png" alt="PRP UNI 키트">
     <img class="v-prod v-cm" src="assets/img/vessel-cm.png" alt="CELL MOVER">
