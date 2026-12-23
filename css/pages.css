@@ -282,3 +282,18 @@
 .v-left{left:var(--gutter);top:10%}
 .v-right{right:var(--gutter);top:56%}
 .lead strong{font-weight:800;color:var(--ink)}
+
+/* v06 수정 */
+/* 턴어라운드: 스크롤로 전부 보일 때 왼쪽부터 1개씩 등장 */
+.turn-row{display:flex;width:100%;max-width:960px}
+.turn-row img{min-width:0;width:0;height:auto;max-width:none}
+.turn-anim .turn-row img{opacity:0;transform:translateX(-28px);transition:opacity .7s ease,transform .7s ease}
+.turn-anim.in .turn-row img{opacity:1;transform:none}
+.turn-anim.in .turn-row img:nth-child(2){transition-delay:.55s}
+.turn-anim.in .turn-row img:nth-child(3){transition-delay:1.1s}
+.turn-anim.in .turn-row img:nth-child(4){transition-delay:1.65s}
+/* 제품 구성: 안내 문구 (좌측 카드 좌상단, 번호 배경 주황색) */
+.parts-img{position:relative}
+.parts-hint{position:absolute;z-index:4;pointer-events:none;width:max-content;white-space:nowrap;left:var(--pad);top:calc(var(--pad) + 6px);margin:0;color:var(--orange);font-weight:500}
+/* STEP 01: OPEN/CLOSE 확대 원을 오른쪽 빈 공간으로 */
+.how-img .dial.dial-r{left:auto;right:12px;bottom:12px}

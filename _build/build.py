@@ -355,9 +355,9 @@ HOW = [("step/step1-2.jpg", "④ 조임 손잡이를 <b>OPEN</b> 방향으로 �
        ("step/step7-2.jpg", "키트를 위에서 누르며 ④ 조임 손잡이를 <b>OPEN</b> 방향으로 돌려 홀더를 벌린 후 키트를 꺼냅니다.", "step/step7-1.jpg")]
 how_html = ""
 for i, (im, d, dial) in enumerate(HOW):
-    dial_html = f'<img class="dial" src="assets/img/{dial}" alt="">' if dial else ""
+    dial_html = f'<img class="dial{" dial-r" if i == 0 else ""}" src="assets/img/{dial}" alt="">' if dial else ""
     how_html += f'''
-      <article class="card how-card"><div class="how-img"><img{' class="photo"' if i < 6 else ''} src="assets/img/{im}" alt="STEP {i+1:02d}">{dial_html}</div>
+      <article class="card how-card"><div class="how-img"><img{' class="photo"' if i < 7 else ''} src="assets/img/{im}" alt="STEP {i+1:02d}">{dial_html}</div>
         <div class="how-txt"><span class="step">STEP {i+1:02d}</span><p class="body">{d}</p></div></article>'''
 how_html += f'''
       <article class="card how-card how-cta"><div class="how-txt"><span class="step">HELP</span>
@@ -410,7 +410,7 @@ CM = f'''
     </div>
     <div class="feat-grid">{feat_html}
     </div>
-    <div class="card turn-card"><img src="assets/img/cm-turnaround.png" alt="CELL MOVER 측면·정면·후면 턴어라운드"></div>
+    <div class="card turn-card"><div class="turn-row" role="img" aria-label="CELL MOVER 턴어라운드"><img src="assets/img/turn-1.png" alt="" style="flex:516"><img src="assets/img/turn-2.png" alt="" style="flex:576"><img src="assets/img/turn-3.png" alt="" style="flex:522"><img src="assets/img/turn-4.png" alt="" style="flex:586"></div></div>
     <div class="mode-grid">{mode_html}
     </div>
   </div>
@@ -424,7 +424,7 @@ CM = f'''
       <p class="lead">Cell Mover · RM-271</p>
     </div>
     <div class="parts-wrap">
-      <div class="card parts-img"><div class="pi"><img src="assets/img/cm-parts.jpg" alt="CELL MOVER 구성품"><span class="lens"></span>{markers}</div></div>
+      <div class="card parts-img"><p class="parts-hint sm">마우스를 올리면 제품이 확대되어 보입니다.</p><div class="pi"><img src="assets/img/cm-parts.jpg" alt="CELL MOVER 구성품"><span class="lens"></span>{markers}</div></div>
       <div class="card parts-list"><h3>주요 구성품</h3><ol>{parts_list}</ol></div>
     </div>
     <p class="note cm-note">* 본 제품은 의료기기가 아닙니다.</p>

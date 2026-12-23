@@ -197,3 +197,11 @@ document.querySelectorAll('.mk, .parts-list li').forEach(function (el) {
   if (reduce || !('IntersectionObserver' in window)) return;
   new IntersectionObserver(function (e) { var on = e[0].isIntersecting; if (on && !run) { run = true; last = performance.now(); requestAnimationFrame(frame); } else if (!on) run = false; }, { threshold: 0.05 }).observe(wrap);
 })();
+
+// CELL MOVER — 턴어라운드 이미지 4컷이 전부 보이면 왼쪽부터 순서대로 등장
+(function () {
+  var box = document.querySelector('.turn-card');
+  if (!box || !('IntersectionObserver' in window) || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  box.classList.add('turn-anim');
+  new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { box.classList.add('in'); o.disconnect(); } }, { threshold: 0.7 }).observe(box);
+})();
