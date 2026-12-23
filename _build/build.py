@@ -139,7 +139,7 @@ SOLUTION = f'''<section class="section solution">
   </div>
   <div class="vessel">
     <div class="v-stage">
-      <img class="v-bg" src="assets/img/vessel-bg.jpg" alt="">
+      <img class="v-bg" src="assets/img/vessel-cut.webp" alt="">
       <canvas class="cells" aria-hidden="true"></canvas>
     </div>
     <img class="v-prod v-kit" src="assets/img/vessel-kit.png" alt="PRP UNI 키트">
@@ -298,7 +298,7 @@ PRP = f'''
     <div class="sec-head">
       <span class="eyebrow">PRODUCT INFORMATION</span>
       <h2>제품 정보</h2>
-      <p class="lead">PRP UNI는 식품의약품안전처 품목허가를 받은 의료기기입니다.</p>
+      <p class="lead">PRP UNI는 식품의약품안전처 품목허가를 받은 <strong>의료기기</strong>입니다.</p>
       <div class="badges"><span>일회용</span><span>멸균의료기기</span><span>재사용금지</span></div>
     </div>
     <div class="card dev-table"><table>

@@ -39,104 +39,160 @@ document.querySelectorAll('.mk, .parts-list li').forEach(function (el) {
   box.classList.add('is-live');
 })();
 
-// PRP UNI — 솔루션 섹션: 혈관 속을 흐르는 세포(적혈구·백혈구·혈소판·골세포·근육세포·기질세포·연골세포·섬유아세포) 애니메이션
+// PRP UNI — 솔루션 섹션: 혈관 안쪽(먼 곳)에서 앞쪽 열린 곳으로 흐르는 입체 세포
+// (적혈구·백혈구·혈소판·골세포·근육세포·기질세포·연골세포·섬유아세포만)
 (function () {
-  var wrap = document.querySelector('.vessel'), cv = wrap && wrap.querySelector('canvas.cells');
+  var wrap = document.querySelector('.vessel'), cv = wrap && wrap.querySelector('canvas.cells'), vimg = wrap && wrap.querySelector('img.v-bg');
   if (!cv || !cv.getContext) return;
-  var ctx = cv.getContext('2d'), S = 160, W = 0, H = 0, dpr = 1, last = 0, run = false, cells = [];
+  var ctx = cv.getContext('2d'), S = 256, W = 0, H = 0, dpr = 1, last = 0, run = false, cells = [];
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // 혈관 중심선 (컨테이너 대비 비율 좌표): 좌하단 → 우상단
-  var P = [[-0.06, 1.10], [0.25, 0.708], [0.5, 0.47], [0.75, 0.267], [1.06, -0.14]];
+  // 혈관 중심선: [x, y, 반폭, 크기] (이미지 비율 좌표) — t=0 안쪽(먼 곳, 우상단) → t=1 앞쪽 열린 곳(좌하단)
+  var P = [[1.02, .075, .030, .20], [.86, .09, .040, .26], [.72, .115, .055, .36], [.60, .17, .075, .50], [.49, .27, .100, .66],
+           [.39, .41, .135, .82], [.30, .57, .170, 1.00], [.22, .75, .205, 1.20], [.14, .95, .240, 1.40], [.07, 1.14, .260, 1.55]];
   var segs = [], total = 0;
   function build() {
     segs = []; total = 0;
     for (var i = 0; i < P.length - 1; i++) {
-      var x0 = P[i][0] * W, y0 = P[i][1] * H, x1 = P[i + 1][0] * W, y1 = P[i + 1][1] * H, l = Math.hypot(x1 - x0, y1 - y0);
-      segs.push({ x0: x0, y0: y0, x1: x1, y1: y1, l: l, s: total }); total += l;
+      var a = P[i], b = P[i + 1], l = Math.hypot((b[0] - a[0]) * W, (b[1] - a[1]) * W * 0 + (b[1] - a[1]) * H);
+      segs.push({ a: a, b: b, l: l, s: total }); total += l;
     }
   }
   function at(t) {
-    var d = t * total, k = segs.length - 1;
+    var d = Math.max(0, Math.min(1, t)) * total, k = segs.length - 1;
     for (var i = 0; i < segs.length; i++) if (d <= segs[i].s + segs[i].l) { k = i; break; }
-    var g = segs[k], u = Math.max(0, Math.min(1, (d - g.s) / g.l)), dx = (g.x1 - g.x0) / g.l, dy = (g.y1 - g.y0) / g.l;
-    return { x: g.x0 + (g.x1 - g.x0) * u, y: g.y0 + (g.y1 - g.y0) * u, nx: -dy, ny: dx };
+    var g = segs[k], u = Math.max(0, Math.min(1, (d - g.s) / g.l)), a = g.a, b = g.b;
+    var dx = (b[0] - a[0]) * W, dy = (b[1] - a[1]) * H, L = Math.hypot(dx, dy) || 1;
+    return { x: (a[0] + (b[0] - a[0]) * u) * W, y: (a[1] + (b[1] - a[1]) * u) * H, nx: -dy / L, ny: dx / L,
+             hw: (a[2] + (b[2] - a[2]) * u) * W, sc: a[3] + (b[3] - a[3]) * u };
   }
   function mk(fn) { var c = document.createElement('canvas'); c.width = c.height = S; var g = c.getContext('2d'); g.translate(S / 2, S / 2); fn(g, S); return c; }
-  function rad(g, r, stops) { var q = g.createRadialGradient(-r * .25, -r * .3, r * .1, 0, 0, r); stops.forEach(function (s) { q.addColorStop(s[0], s[1]); }); return q; }
+  function orb(g, cx, cy, r, c0, c1, c2) {   // 광택 있는 구
+    var q = g.createRadialGradient(cx - r * .34, cy - r * .38, r * .08, cx, cy, r);
+    q.addColorStop(0, c0); q.addColorStop(.55, c1); q.addColorStop(1, c2);
+    g.fillStyle = q; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fill();
+  }
+  function gloss(g, cx, cy, r, a) {          // 반사광
+    var q = g.createRadialGradient(cx - r * .38, cy - r * .46, 0, cx - r * .38, cy - r * .46, r * .55);
+    q.addColorStop(0, 'rgba(255,255,255,' + a + ')'); q.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = q; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fill();
+  }
+  function rim(g, cx, cy, r, col) {           // 하단 우측 림 라이트
+    var q = g.createRadialGradient(cx, cy, r * .72, cx, cy, r);
+    q.addColorStop(0, 'rgba(255,255,255,0)'); q.addColorStop(1, col);
+    g.fillStyle = q; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fill();
+  }
+  function shadow(g, b, dy, col) { g.shadowColor = col || 'rgba(90,10,25,.32)'; g.shadowBlur = b; g.shadowOffsetY = dy; }
+  function noshadow(g) { g.shadowColor = 'transparent'; g.shadowBlur = 0; g.shadowOffsetY = 0; }
   var spr = {
     rbc: mk(function (g, s) {
-      var r = s * .46; g.save(); g.scale(1, .86); g.beginPath(); g.arc(0, 0, r, 0, 7); g.fillStyle = rad(g, r, [[0, '#ff8f94'], [.55, '#ec3f55'], [1, '#b8142f']]); g.fill();
-      g.beginPath(); g.arc(0, 0, r * .42, 0, 7); g.fillStyle = rad(g, r * .42, [[0, '#c4203a'], [1, '#e8566a']]); g.fill();
-      g.lineWidth = 2.4; g.strokeStyle = 'rgba(255,255,255,.55)'; g.beginPath(); g.arc(0, 0, r - 1.5, 0, 7); g.stroke(); g.restore();
+      var r = s * .40; shadow(g, 16, 8);
+      orb(g, 0, 0, r, '#ff8c92', '#e63b50', '#8e0f26'); noshadow(g);
+      // 오목한 중앙
+      var d = g.createRadialGradient(r * .12, r * .16, r * .05, 0, 0, r * .52);
+      d.addColorStop(0, 'rgba(255,120,130,.75)'); d.addColorStop(.6, 'rgba(176,22,48,.55)'); d.addColorStop(1, 'rgba(120,8,28,.15)');
+      g.save(); g.scale(1, .9); g.fillStyle = d; g.beginPath(); g.arc(0, 0, r * .52, 0, 7); g.fill(); g.restore();
+      g.strokeStyle = 'rgba(255,205,208,.55)'; g.lineWidth = 3; g.beginPath(); g.arc(0, 0, r * .98, 3.5, 4.9); g.stroke();
+      rim(g, 0, 0, r, 'rgba(255,150,150,.38)'); gloss(g, 0, 0, r, .5);
     }),
     wbc: mk(function (g, s) {
-      var r = s * .48; g.beginPath(); g.arc(0, 0, r, 0, 7); g.fillStyle = rad(g, r, [[0, 'rgba(255,255,255,.95)'], [.75, 'rgba(236,236,240,.9)'], [1, 'rgba(200,200,210,.55)']]); g.fill();
-      var q = r * .66; g.beginPath(); g.arc(0, 0, q, 0, 7); g.fillStyle = rad(g, q, [[0, '#e0707c'], [.6, '#b43a4c'], [1, '#7e1d33']]); g.fill();
-      for (var i = 0; i < 46; i++) { var a = Math.random() * 6.28, d = Math.random() * q * .9; g.fillStyle = 'rgba(90,10,30,' + (.12 + Math.random() * .22) + ')'; g.beginPath(); g.arc(Math.cos(a) * d, Math.sin(a) * d, 1.4 + Math.random() * 2.6, 0, 7); g.fill(); }
+      var r = s * .42; shadow(g, 18, 8, 'rgba(120,90,130,.3)');
+      orb(g, 0, 0, r, '#ffffff', '#f1eaf3', '#cfc3d6'); noshadow(g);
+      for (var i = 0; i < 70; i++) {            // 표면 돌기
+        var a = i * 2.399, d = Math.sqrt(i / 70) * r * .93, x = Math.cos(a) * d, y = Math.sin(a) * d, b = 5 + (i % 4);
+        var q = g.createRadialGradient(x - b * .3, y - b * .3, 0, x, y, b); q.addColorStop(0, 'rgba(255,255,255,.95)'); q.addColorStop(1, 'rgba(205,190,214,.35)');
+        g.fillStyle = q; g.beginPath(); g.arc(x, y, b, 0, 7); g.fill();
+      }
+      [[-.2, -.08, .3], [.16, .1, .27], [-.02, .24, .22]].forEach(function (n) {     // 다엽핵
+        orb(g, n[0] * r, n[1] * r, n[2] * r, '#f6a0b2', '#c7405e', '#7d1a36');
+      });
+      rim(g, 0, 0, r, 'rgba(190,160,215,.45)'); gloss(g, 0, 0, r, .55);
     }),
     plt: mk(function (g, s) {
-      var n = 8, R = s * .44; g.beginPath();
-      for (var i = 0; i < n * 2; i++) { var a = i * Math.PI / n, r = i % 2 ? R * .42 : R; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
-      g.closePath(); g.fillStyle = rad(g, R, [[0, '#d9dedb'], [.6, '#9aa7a2'], [1, '#6f7e79']]); g.fill();
-      g.beginPath(); g.arc(0, 0, R * .3, 0, 7); g.fillStyle = 'rgba(255,255,255,.35)'; g.fill();
+      var R = s * .44, n = 9; shadow(g, 12, 6, 'rgba(30,50,45,.35)');
+      g.beginPath();
+      for (var i = 0; i < n * 2; i++) { var a = i * Math.PI / n - 1.57, rr = i % 2 ? R * .5 : R, r2 = i % 2 ? rr : rr; g.lineTo(Math.cos(a) * r2, Math.sin(a) * r2); }
+      g.closePath();
+      var q = g.createRadialGradient(-R * .3, -R * .35, R * .05, 0, 0, R);
+      q.addColorStop(0, '#eef2ef'); q.addColorStop(.5, '#a9b6b0'); q.addColorStop(1, '#63726d'); g.fillStyle = q; g.lineJoin = 'round'; g.lineWidth = 10; g.strokeStyle = '#8a9a94'; g.stroke(); g.fill(); noshadow(g);
+      orb(g, 0, 0, R * .5, '#f4f7f5', '#b5c1bb', '#74837d'); gloss(g, 0, 0, R * .5, .6);
     }),
     osteo: mk(function (g, s) {
-      var R = s * .46; g.fillStyle = '#efb3b6';
-      for (var i = 0; i < 8; i++) { var a = i * .785 + .2; g.save(); g.rotate(a); g.beginPath(); g.moveTo(0, -R * .22); g.lineTo(R, 0); g.lineTo(0, R * .22); g.closePath(); g.fill(); g.restore(); }
-      g.beginPath(); g.arc(0, 0, R * .5, 0, 7); g.fillStyle = rad(g, R * .5, [[0, '#f7cfd0'], [1, '#e79aa0']]); g.fill();
-      g.beginPath(); g.arc(R * .06, 0, R * .26, 0, 7); g.fillStyle = rad(g, R * .26, [[0, '#e0505d'], [1, '#a61a2e']]); g.fill();
+      var R = s * .46; shadow(g, 14, 7);
+      g.fillStyle = '#eeb1b5';
+      for (var i = 0; i < 9; i++) { g.save(); g.rotate(i * .698 + .2); g.beginPath(); g.moveTo(0, -R * .2); g.quadraticCurveTo(R * .5, -R * .08, R, 0); g.quadraticCurveTo(R * .5, R * .08, 0, R * .2); g.closePath(); g.fill(); g.restore(); }
+      noshadow(g); orb(g, 0, 0, R * .56, '#fde0e1', '#f0a4ab', '#d46f7b');
+      orb(g, R * .05, R * .02, R * .30, '#ff7d86', '#d02a40', '#7e0e24'); gloss(g, 0, 0, R * .56, .5);
     }),
     muscle: mk(function (g, s) {
-      var R = s * .48; g.beginPath(); g.moveTo(-R, R * .12); g.quadraticCurveTo(-R * .1, -R * .42, R, -R * .1); g.quadraticCurveTo(R * .1, R * .36, -R, R * .12); g.closePath();
-      g.fillStyle = '#c0432f'; g.fill();
-      g.beginPath(); g.ellipse(0, -R * .02, R * .3, R * .12, -.2, 0, 7); g.fillStyle = '#8c1d1d'; g.fill();
+      var R = s * .48; shadow(g, 14, 7);
+      g.beginPath(); g.moveTo(-R, R * .14); g.bezierCurveTo(-R * .3, -R * .5, R * .35, -R * .5, R, -R * .12); g.bezierCurveTo(R * .35, R * .34, -R * .35, R * .46, -R, R * .14); g.closePath();
+      var q = g.createLinearGradient(0, -R * .5, 0, R * .45); q.addColorStop(0, '#e9694f'); q.addColorStop(.5, '#c0402f'); q.addColorStop(1, '#8a1d1c'); g.fillStyle = q; g.fill(); noshadow(g);
+      g.save(); g.rotate(-.18); g.scale(1.6, 1); orb(g, 0, 0, R * .2, '#d4565f', '#9b2230', '#5e0e1c'); g.restore();
+      g.strokeStyle = 'rgba(255,220,205,.45)'; g.lineWidth = 3; g.beginPath(); g.moveTo(-R * .85, R * .05); g.bezierCurveTo(-R * .3, -R * .38, R * .3, -R * .4, R * .8, -R * .13); g.stroke();
     }),
     stromal: mk(function (g, s) {
-      var R = s * .48; g.rotate(-.35); g.beginPath(); g.ellipse(0, 0, R, R * .2, 0, 0, 7); g.fillStyle = '#ee9a45'; g.fill();
-      g.beginPath(); g.ellipse(0, 0, R * .34, R * .1, 0, 0, 7); g.fillStyle = '#c84a2a'; g.fill();
+      var R = s * .48; g.rotate(-.35); shadow(g, 14, 7, 'rgba(120,60,10,.32)');
+      var q = g.createLinearGradient(0, -R * .25, 0, R * .25); q.addColorStop(0, '#f9c777'); q.addColorStop(.55, '#ee9a3c'); q.addColorStop(1, '#c46a1c');
+      g.fillStyle = q; g.beginPath(); g.ellipse(0, 0, R, R * .24, 0, 0, 7); g.fill(); noshadow(g);
+      g.save(); g.scale(1.9, 1); orb(g, 0, 0, R * .13, '#ef8167', '#c4452c', '#7c1f14'); g.restore();
+      g.strokeStyle = 'rgba(255,240,205,.6)'; g.lineWidth = 3; g.beginPath(); g.ellipse(0, -R * .04, R * .88, R * .17, 0, 3.3, 5.9); g.stroke();
     }),
     chondro: mk(function (g, s) {
-      var r = s * .2; [[-r * .75, -r * .3], [r * .75, r * .4]].forEach(function (p) {
-        g.beginPath(); g.arc(p[0], p[1], r, 0, 7); g.fillStyle = rad(g, r, [[0, '#efe6fa'], [1, '#bda7de']]); g.fill();
-        g.beginPath(); g.arc(p[0] + 2, p[1] + 2, r * .3, 0, 7); g.fillStyle = '#c4354a'; g.fill();
+      var r = s * .2; shadow(g, 14, 7, 'rgba(90,60,140,.32)');
+      [[-r * .8, -r * .35], [r * .8, r * .45]].forEach(function (p) {
+        orb(g, p[0], p[1], r * 1.18, '#fbf7ff', '#cdb7e8', '#8d73bd');
+      }); noshadow(g);
+      [[-r * .8, -r * .35], [r * .8, r * .45]].forEach(function (p) {
+        orb(g, p[0] + r * .12, p[1] + r * .1, r * .38, '#ff7f8c', '#cc2f47', '#80122a'); gloss(g, p[0], p[1], r * 1.18, .55);
       });
     }),
     fibro: mk(function (g, s) {
-      var R = s * .44; g.rotate(-.7); g.fillStyle = '#d6d9dc';
-      g.beginPath(); g.ellipse(-R * .8, 0, R * .22, R * .18, 0, 0, 7); g.fill(); g.beginPath(); g.ellipse(R * .8, 0, R * .22, R * .18, 0, 0, 7); g.fill();
-      g.fillRect(-R * .8, -R * .09, R * 1.6, R * .18);
-      g.beginPath(); g.arc(-R * .78, 0, R * .1, 0, 7); g.fillStyle = '#d6453f'; g.fill();
+      var R = s * .44; g.rotate(-.7); shadow(g, 14, 7, 'rgba(70,80,90,.32)');
+      var q = g.createLinearGradient(0, -R * .3, 0, R * .3); q.addColorStop(0, '#f3f5f6'); q.addColorStop(.6, '#bcc3c8'); q.addColorStop(1, '#8a949b');
+      g.fillStyle = q; g.beginPath(); g.ellipse(-R * .78, -R * .08, R * .26, R * .22, 0, 0, 7); g.fill(); g.beginPath(); g.ellipse(-R * .78, R * .1, R * .24, R * .2, 0, 0, 7); g.fill();
+      g.beginPath(); g.ellipse(R * .8, 0, R * .24, R * .24, 0, 0, 7); g.fill(); g.fillRect(-R * .8, -R * .11, R * 1.6, R * .22); noshadow(g);
+      orb(g, -R * .76, 0, R * .1, '#ff8a8f', '#d6343f', '#85142a');
+      g.strokeStyle = 'rgba(255,255,255,.7)'; g.lineWidth = 3; g.beginPath(); g.moveTo(-R * .6, -R * .06); g.lineTo(R * .6, -R * .06); g.stroke();
     })
   };
-  var MIX = [['rbc', 12, 52], ['wbc', 3, 74], ['plt', 6, 30], ['osteo', 1, 56], ['muscle', 1, 70], ['stromal', 1, 66], ['chondro', 1, 52], ['fibro', 1, 60]];
+  // [종류, 개수, 기본 크기(px, 1920폭 기준)]
+  var MIX = [['rbc', 8, 132], ['wbc', 3, 172], ['plt', 6, 88], ['osteo', 1, 160], ['muscle', 1, 190], ['stromal', 1, 190], ['chondro', 1, 150], ['fibro', 1, 170]];
   function seed() {
     cells = [];
     MIX.forEach(function (m) {
       for (var i = 0; i < m[1]; i++) cells.push({
-        k: m[0], t: Math.random(), off: (Math.random() * 2 - 1) * .62, sp: .018 + Math.random() * .02,
-        sz: m[2] * (.8 + Math.random() * .5), rot: Math.random() * 6.28, rs: (Math.random() - .5) * .9, ph: Math.random() * 6.28, z: .55 + Math.random() * .45
+        k: m[0], t: Math.random(), off: (Math.random() * 2 - 1) * .7, sp: .034 + Math.random() * .03,
+        sz: m[2] * (.85 + Math.random() * .3), rot: Math.random() * 6.28, rs: (Math.random() - .5) * 1.1, ph: Math.random() * 6.28
       });
     });
-    cells.sort(function (a, b) { return a.z - b.z; });
   }
   function size() {
     var r = wrap.getBoundingClientRect(); dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = r.width; H = r.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); build();
   }
   function draw(dt) {
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-    var u = W / 1920, hw = 0.14 * W;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalCompositeOperation = 'source-over'; ctx.clearRect(0, 0, W, H);
+    var u = W / 1920, order = [];
     for (var i = 0; i < cells.length; i++) {
-      var c = cells[i]; c.t += c.sp * dt; if (c.t > 1.04) { c.t = -0.04; c.off = (Math.random() * 2 - 1) * .62; } c.rot += c.rs * dt; c.ph += dt * 1.6;
-      var p = at(Math.max(0, Math.min(1, c.t))), x = p.x + p.nx * c.off * hw, y = p.y + p.ny * c.off * hw, d = c.sz * u * 1.55 * c.z;
-      var edge = Math.min(1, Math.max(0, c.t) * 14, Math.max(0, 1.04 - c.t) * 14);
-      ctx.save(); ctx.translate(x, y); ctx.rotate(c.k === 'rbc' ? -.5 + Math.sin(c.ph) * .35 : c.rot);
-      if (c.k === 'rbc') ctx.scale(1, .62 + .38 * Math.abs(Math.cos(c.ph * .7)));
-      ctx.globalAlpha = (.55 + .45 * c.z) * edge; ctx.drawImage(spr[c.k], -d / 2, -d / 2, d, d); ctx.restore();
+      var c = cells[i], p0 = at(c.t);
+      c.t += c.sp * dt * (.55 + .9 * Math.max(0, c.t)); if (c.t > 1.06) { c.t = -0.02; c.off = (Math.random() * 2 - 1) * .7; }
+      c.rot += c.rs * dt; c.ph += dt * 1.4; order.push(c);
     }
+    order.sort(function (a, b) { return a.t - b.t; });      // 먼 곳 먼저, 가까운 것을 위에
+    for (var j = 0; j < order.length; j++) {
+      var c = order[j], p = at(c.t), x = p.x + p.nx * c.off * p.hw, y = p.y + p.ny * c.off * p.hw, d = c.sz * u * p.sc;
+      var edge = Math.min(1, Math.max(0, c.t + .02) * 12, Math.max(0, 1.06 - c.t) * 14);
+      ctx.save(); ctx.translate(x, y);
+      ctx.rotate(c.k === 'rbc' ? -.6 + Math.sin(c.ph) * .4 : c.rot);
+      if (c.k === 'rbc') ctx.scale(1, .55 + .45 * Math.abs(Math.cos(c.ph * .6)));
+      ctx.globalAlpha = Math.min(1, (.5 + .6 * c.t)) * edge; ctx.drawImage(spr[c.k], -d / 2, -d / 2, d, d); ctx.restore();
+    }
+    // 혈관 모양으로만 보이게 (혈관 밖으로 나가지 않도록)
+    if (vimg && vimg.complete && vimg.naturalWidth) { ctx.globalCompositeOperation = 'destination-in'; ctx.globalAlpha = 1; ctx.drawImage(vimg, 0, 0, W, H); ctx.globalCompositeOperation = 'source-over'; }
   }
   function frame(ts) { if (!run) return; var dt = Math.min(.05, (ts - last) / 1000 || 0); last = ts; draw(dt); requestAnimationFrame(frame); }
   size(); seed(); draw(0);
+  if (vimg && !vimg.complete) vimg.addEventListener('load', function () { draw(0); });
   window.addEventListener('resize', function () { size(); draw(0); });
   if (reduce || !('IntersectionObserver' in window)) return;
   new IntersectionObserver(function (e) { var on = e[0].isIntersecting; if (on && !run) { run = true; last = performance.now(); requestAnimationFrame(frame); } else if (!on) run = false; }, { threshold: 0.05 }).observe(wrap);
