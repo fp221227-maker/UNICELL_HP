@@ -273,29 +273,10 @@ document.querySelectorAll('.mk, .parts-list li').forEach(function (el) {
   Array.prototype.forEach.call(cards, function (c) { io.observe(c); });
 })();
 
-// PRP UNI — 시술과정: 스크롤을 내리는 만큼 01→02→03→04 가 차례로 등장 (문구는 그대로, 효과만)
+// PRP UNI — 시술과정: 보이면 01→02→03→04 가 빠르게 하나씩 등장 (문구는 그대로, 효과만)
 (function () {
-  var sec = document.querySelector('section.process');
-  var box = sec && sec.querySelector('.p-steps');
-  if (!box) return;
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var canPin = window.matchMedia && window.matchMedia('(min-width: 901px) and (min-height: 680px)').matches;
-  if (canPin) {
-    sec.classList.add('proc-pin'); box.classList.add('proc-scroll'); box.setAttribute('data-s', '1');
-    var tick = false;
-    var update = function () {
-      tick = false;
-      var r = sec.getBoundingClientRect(), run = r.height - window.innerHeight;
-      var p = run > 0 ? Math.min(1, Math.max(0, -r.top / run)) : 0;
-      var s = p >= 0.62 ? 4 : p >= 0.40 ? 3 : p >= 0.17 ? 2 : 1;
-      if (box.getAttribute('data-s') !== String(s)) box.setAttribute('data-s', String(s));
-    };
-    window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(update); } }, { passive: true });
-    window.addEventListener('resize', update);
-    update();
-    return;
-  }
-  if (!('IntersectionObserver' in window)) return;
+  var box = document.querySelector('.p-steps');
+  if (!box || !('IntersectionObserver' in window) || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
   box.classList.add('proc-anim');
-  new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { box.classList.add('in'); o.disconnect(); } }, { threshold: 0.4 }).observe(box);
+  new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { box.classList.add('in'); o.disconnect(); } }, { threshold: 0.25 }).observe(box);
 })();
