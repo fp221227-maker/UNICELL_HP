@@ -471,5 +471,4 @@ font font{background:none!important;box-shadow:none!important}
 .proc-anim.in > li:nth-child(7){transition-delay:.72s}
 
 /* v20: CELL MOVER — 턴어라운드 카드와 사용 전/후 카드 사이 간격 확대 */
-.turn-card + .mode-grid{margin-top:72px}
-@media (max-width:760px){.turn-card + .mode-grid{margin-top:48px}}
+.turn-card + .mode-grid{margin-top:var(--sec-py)}  /* 사용 전/후 카드 아래 섹션 여백(--sec-py)과 동일 */
