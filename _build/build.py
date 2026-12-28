@@ -192,6 +192,18 @@ INDICATIONS = f'''<section class="section indications">
 </section>
 '''
 
+STATS = '''<section class="stats" aria-label="신의료기술 현황">
+  <div class="container">
+    <ul class="stat-list">
+      <li><b class="stat-num" data-to="6">6</b><span class="stat-unit">품목</span><p>비급여 치료재료<br>등재 완료</p></li>
+      <li><b class="stat-num" data-to="7">7</b><span class="stat-unit">건</span><p>신의료기술<br>위원회 평가 완료</p></li>
+      <li><b class="stat-num" data-to="4">4</b><span class="stat-unit">건</span><p>신의료기술<br>접수·검토 진행 중</p></li>
+    </ul>
+    <p class="stat-note">※ 2026.11.04 기준 · (주)레보메드 비급여 치료재료 등재 및 신의료기술평가 현황</p>
+  </div>
+</section>
+'''
+
 # ======================= HOME =======================
 ART = os.environ.get("ARTIFACT") == "1"
 VIDEO_IFRAME = "" if ART else '<iframe src="https://www.youtube.com/embed/De8Fbk84taU?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=De8Fbk84taU&amp;playsinline=1&amp;rel=0" title="PRP UNI 소개 영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'
@@ -206,6 +218,8 @@ HOME = f'''
     <div class="btn-row"><a class="btn btn-primary" href="{KAKAO}" target="_blank" rel="noopener"><span class="kk">{ic("chat")}</span>도입 문의하기 {ic("chev")}</a></div>
   </div>
 </section>
+
+{STATS}
 
 {INDICATIONS}
 
@@ -350,7 +364,7 @@ FEAT = [("lock", "견고한 키트 고정", "홀더가 PRP UNI 키트를 상·�
         ("rotate", "정밀한 위치 조절", "회전 손잡이로 Bottom cover를 회전시켜 버피코트층을 추출부 높이까지 정밀하게 맞춥니다."),
         ("level", "안정적인 거치", "약 3.2kg의 본체와 넓은 하단 받침으로 평평한 작업대 위에서 흔들림 없이 사용할 수 있습니다.")]
 feat_html = "".join(f'''
-      <article class="card feat-row"><div class="feat-txt"><span class="icon-box pic"><img src="assets/img/cm-ico-{n+1}.jpg" alt=""></span><span class="feat-no">0{n+1}</span><h3>{t}</h3><p class="body">{d}</p></div>
+      <article class="card feat-row"><div class="feat-txt"><span class="icon-box pic"><img src="assets/img/cm-ico-{n+1}.jpg" alt=""></span><span class="feat-no">{["HOLD","TURN","LOCK"][n]}</span><h3>{t}</h3><p class="body">{d}</p></div>
         <div class="feat-vid"><video class="autovid" autoplay muted loop playsinline preload="metadata" poster="assets/vid/cm-feat-{n+1}.jpg" aria-label="{t} 영상">
           <source src="assets/vid/cm-feat-{n+1}.webm" type="video/webm"><source src="assets/vid/cm-feat-{n+1}.mp4" type="video/mp4"></video></div></article>''' for n, (i, t, d) in enumerate(FEAT))
 

@@ -241,3 +241,19 @@ document.querySelectorAll('.mk, .parts-list li').forEach(function (el) {
   }, { threshold: 0.6 });
   Array.prototype.forEach.call(nums, function (el) { el.setAttribute('data-n', parseInt(el.textContent, 10)); el.textContent = '00'; io.observe(el); });
 })();
+
+// 홈 — 신의료기술 현황 숫자 카운트업
+(function () {
+  var nums = document.querySelectorAll('.stat-num');
+  if (!nums.length || !('IntersectionObserver' in window) || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  var io = new IntersectionObserver(function (es, o) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var el = e.target, to = parseInt(el.getAttribute('data-to'), 10), t0 = null;
+      o.unobserve(el);
+      function step(t) { if (!t0) t0 = t; var p = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); }
+      requestAnimationFrame(step);
+    });
+  }, { threshold: 0.6 });
+  Array.prototype.forEach.call(nums, function (el) { el.textContent = '0'; io.observe(el); });
+})();
