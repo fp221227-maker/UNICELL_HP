@@ -30,6 +30,22 @@ def ic(name):
     }[name]
     return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{p}</svg>'
 
+LANG = '''<div class="lang-menu-wrap notranslate" translate="no">
+        <button type="button" class="lang-btn" aria-expanded="false" aria-haspopup="listbox" aria-label="언어 선택 / Language">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg>
+          <span class="lang-cur">KO</span>
+          <svg class="lang-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <ul class="lang-list" role="listbox">
+          <li><a href="#" class="lang-option" data-lang="ko" data-label="KO">한국어</a></li>
+          <li><a href="#" class="lang-option" data-lang="en" data-label="EN">English</a></li>
+          <li><a href="#" class="lang-option" data-lang="ja" data-label="JA">日本語</a></li>
+          <li><a href="#" class="lang-option" data-lang="zh-CN" data-label="ZH">中文</a></li>
+          <li><a href="#" class="lang-option" data-lang="id" data-label="ID">Indonesia</a></li>
+          <li><a href="#" class="lang-option" data-lang="th" data-label="TH">ไทย</a></li>
+        </ul>
+      </div>'''
+
 def head(title, active):
     nav = [("index.html", "HOME", "home"), ("prp-uni.html", "PRP UNI", "prp"), ("cell-mover.html", "CELL MOVER", "cm")]
     on = ' class="on"'
@@ -48,11 +64,15 @@ def head(title, active):
   <div class="container">
     <a class="h-brand" href="index.html" aria-label="PRP UNI 홈">
       <img class="logo" src="assets/img/logo-uni.png" alt="PRP UNI">
-      <span class="div"></span><span class="rev">REVMED</span>
     </a>
     <nav class="gnb">{links}</nav>
-    <a class="talk-btn" href="{KAKAO}" target="_blank" rel="noopener"><span class="talk">TALK</span>카카오톡 채널 {ic("chev").replace('<svg','<svg style="width:14px;height:14px"')}</a>
+    <div class="h-right">
+      <a class="talk-btn" href="{KAKAO}" target="_blank" rel="noopener"><span class="talk">TALK</span><span class="tk-txt">카카오톡 채널</span>{ic("chev").replace('<svg','<svg style="width:14px;height:14px"')}</a>
+      {LANG}
+    </div>
   </div>
+  <nav class="gnb-m">{links}</nav>
+  <div id="google_translate_element" aria-hidden="true"></div>
 </header>
 <main>
 '''
@@ -106,6 +126,7 @@ FOOT = '''
   </div>
 </footer>
 <script src="js/main.js"></script>
+<script src="js/lang.js"></script>
 </body>
 </html>
 '''
@@ -329,13 +350,16 @@ FEAT = [("lock", "견고한 키트 고정", "홀더가 PRP UNI 키트를 상·�
         ("rotate", "정밀한 위치 조절", "회전 손잡이로 Bottom cover를 회전시켜 버피코트층을 추출부 높이까지 정밀하게 맞춥니다."),
         ("level", "안정적인 거치", "약 3.2kg의 본체와 넓은 하단 받침으로 평평한 작업대 위에서 흔들림 없이 사용할 수 있습니다.")]
 feat_html = "".join(f'''
-      <article class="card feat-card"><span class="icon-box pic"><img src="assets/img/cm-ico-{n+1}.jpg" alt=""></span><h3>{t}</h3><p class="body">{d}</p></article>''' for n, (i, t, d) in enumerate(FEAT))
+      <article class="card feat-row"><div class="feat-txt"><span class="icon-box pic"><img src="assets/img/cm-ico-{n+1}.jpg" alt=""></span><span class="feat-no">0{n+1}</span><h3>{t}</h3><p class="body">{d}</p></div>
+        <div class="feat-vid"><video class="autovid" autoplay muted loop playsinline preload="metadata" poster="assets/vid/cm-feat-{n+1}.jpg" aria-label="{t} 영상">
+          <source src="assets/vid/cm-feat-{n+1}.webm" type="video/webm"><source src="assets/vid/cm-feat-{n+1}.mp4" type="video/mp4"></video></div></article>''' for n, (i, t, d) in enumerate(FEAT))
 
 
 MODES=[("LIGHT PRP","혈소판 조절 혈장","버피 코트(Buffy coat)층의 일부<br>혼합 : 버피코트층의 일부만 혈장에<br>혼합하여 혈장 내 백혈구와<br>적혈구의 함량을 현저히 낮춥니다.","버피 코트(buffy coat)의 일부를<br>플라즈마 챔버로 이동"),
        ("RICH PRP","혈소판 고농축물","버피 코트(Buffy Coat) 전체<br>혼합 : 버피코트층 전체를 혈장에<br>혼합하여 혈소판 회수량을<br>극대화한 고농축 혈장 산물을<br>얻을 수 있습니다.","버피코트(buffy coat)층 전체를<br>플라즈마 챔버로 이동")]
+AFTER_VID = '''<video class="mode-vid autovid" autoplay muted loop playsinline preload="metadata" poster="assets/vid/cm-after.jpg" aria-label="Cell Mover 사용 후 버피코트 이동 영상"><source src="assets/vid/cm-after.webm" type="video/webm"><source src="assets/vid/cm-after.mp4" type="video/mp4"></video>'''
 mode_html="".join(f'''
-      <article class="mode-card"><img src="assets/img/mode-{k+1}.jpg" alt="{t} 추출 예시">
+      <article class="mode-card"><img src="assets/img/mode-{k+1}.jpg" alt="{t} 추출 예시">{AFTER_VID if k==1 else ""}
         <div class="mode-txt"><span class="mode-tag">{"Cell Mover 사용 전" if k==0 else "Cell Mover 사용 후"}</span><h3 class="mode-title">{t}</h3><p class="mode-sub">{sub}</p><span class="mode-bar"></span><p class="mode-body">{b}</p></div>
         <p class="mode-cap">{c}</p></article>''' for k,(t,sub,b,c) in enumerate(MODES))
 

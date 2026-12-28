@@ -205,3 +205,22 @@ document.querySelectorAll('.mk, .parts-list li').forEach(function (el) {
   box.classList.add('turn-anim');
   new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { box.classList.add('in'); o.disconnect(); } }, { threshold: 0.7 }).observe(box);
 })();
+
+// 영상: 화면에 보일 때만 재생(보이지 않으면 멈춤). '사용 후' 영상은 보일 때마다 처음부터 재생
+(function () {
+  var vids = document.querySelectorAll('video.autovid');
+  if (!vids.length) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) { Array.prototype.forEach.call(vids, function (v) { v.removeAttribute('autoplay'); v.pause(); }); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) {
+        if (v.classList.contains('mode-vid') && v.dataset.seen !== '1') { try { v.currentTime = 0; } catch (x) {} }
+        v.dataset.seen = '1';
+        var p = v.play(); if (p && p.catch) p.catch(function () {});
+      } else { v.pause(); v.dataset.seen = v.classList.contains('mode-vid') ? '0' : '1'; }
+    });
+  }, { threshold: 0.35 });
+  Array.prototype.forEach.call(vids, function (v) { io.observe(v); });
+})();
