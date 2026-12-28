@@ -210,16 +210,6 @@ VIDEO_IFRAME = "" if ART else '<iframe src="https://www.youtube.com/embed/De8Fbk
 HOME = f'''
 <section class="hero hero-home">
   <img class="bg" src="assets/img/home-hero-banner.jpg" alt="PRP UNI 키트와 CELL MOVER">
-  <svg class="ring-fx" viewBox="0 0 3840 1622" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
-    <defs>
-      <mask id="ringMask" maskUnits="userSpaceOnUse" x="0" y="0" width="3840" height="1622"><image href="assets/img/ring-mask.png" x="0" y="0" width="3840" height="1622"/></mask>
-      <filter id="ringBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="40"/></filter>
-    </defs>
-    <g mask="url(#ringMask)"><g transform="translate(2635.6 787.2) rotate(73)" fill="none" stroke-linecap="round" filter="url(#ringBlur)">
-      <ellipse class="ring-glint g1" rx="386.7" ry="1006.5" pathLength="100" stroke="#fff" stroke-width="360"/>
-      <ellipse class="ring-glint g2" rx="386.7" ry="1006.5" pathLength="100" stroke="#FF8F4A" stroke-width="420"/>
-    </g></g>
-  </svg>
   <div class="container">
     <p class="kicker">REVMED · PRODUCT COLLECTION</p>
     <img class="hero-logo" src="assets/img/logo-uni.png" alt="PRP UNI">

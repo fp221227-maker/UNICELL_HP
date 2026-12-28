@@ -427,18 +427,7 @@ font font{background:none!important;box-shadow:none!important}
 /* STEP 사용 방법 영상: 기존 사진 자리에 그대로 덮어 재생 (사진과 같은 960x960 정사각, 셀무버 크기 통일) */
 .how-img .step-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}
 
-/* 홈 히어로: 유리 링을 따라 빛이 천천히 돌아감 (끄려면 이 블록과 build.py의 svg.ring-fx 삭제 — v10 이전 상태는 git 태그 v08-stable/커밋 233206b) */
-.hero-home .ring-fx{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;z-index:1}
-.ring-glint{stroke-dasharray:15 85;stroke-dashoffset:0;opacity:.95}
-.ring-glint.g1{stroke-dasharray:14 86;opacity:.8}
-.ring-glint.g2{stroke-dasharray:24 76;opacity:.7}
-@media (prefers-reduced-motion:no-preference){
-  .ring-glint.g1{animation:ringSpin 9s linear infinite}
-  .ring-glint.g2{animation:ringSpin 9s linear infinite;animation-delay:-4.5s}
-}
-@media (prefers-reduced-motion:reduce){.hero-home .ring-fx{display:none}}
-@keyframes ringSpin{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
-@media (max-width:760px){.hero-home .ring-fx{height:340px}}
+
 
 /* ================= v13 ================= */
 /* 통합 솔루션 라벨 박스 2개: 가로·세로 동일, 텍스트 중앙 정렬 */
@@ -460,8 +449,9 @@ font font{background:none!important;box-shadow:none!important}
 .v-left{left:auto;right:calc(71.7% + 38px);top:calc(18.3% - 95px)}
 .v-right{right:auto;left:calc(70.1% + 38px);top:calc(40% - 95px)}
 .v-label{position:absolute;overflow:visible}
-.v-label::after{content:"";position:absolute;top:50%;width:38px;height:1px;background:var(--orange)}
-.v-left::after{left:100%}
-.v-right::after{right:100%}
-@media (max-width:1100px){.v-left{right:calc(71.7% + 30px);top:calc(18.3% - 90px)}.v-right{left:calc(70.1% + 30px);top:calc(40% - 90px)}.v-label::after{width:30px}}
+@media (max-width:1100px){.v-left{right:calc(71.7% + 30px);top:calc(18.3% - 90px)}.v-right{left:calc(70.1% + 30px);top:calc(40% - 90px)}}
 @media (max-width:1100px){.v-label{padding:18px 12px}.v-label .body{font-size:14.5px;letter-spacing:-.03em;white-space:nowrap}}
+
+/* v15: PRP UNI 히어로 — 오너 제공 1.png(3572×1120) 전체가 잘리지 않도록 이미지 비율로 표시 */
+.hero.hero-prp{height:31.35vw;min-height:320px}
+.hero-prp .bg{object-position:center center}
