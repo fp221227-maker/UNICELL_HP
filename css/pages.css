@@ -457,10 +457,10 @@ font font{background:none!important;box-shadow:none!important}
 .v-stage video.v-bg{opacity:.55}
 
 /* v18: PRP UNI 히어로 — 1.png 전체가 잘리지 않도록 이미지 비율(3572:1120) 그대로 표시 */
-.hero.hero-prp{height:auto;aspect-ratio:3572/1120}
+.hero.hero-prp{height:auto;aspect-ratio:3572/1500}
 .hero-prp .bg{object-position:center center}
 
-/* v18: PRP 시술과정 01→04 순차 등장 (스크롤로 보이면 왼쪽부터 차례로) */
+/* v18: PRP 시술과정 (스크롤 연동이 불가능한 환경용: 화면에 보이면 01→04 순차 등장) */
 .proc-anim > li{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
 .proc-anim.in > li{opacity:1;transform:none}
 .proc-anim.in > li:nth-child(2){transition-delay:.3s}
@@ -469,3 +469,13 @@ font font{background:none!important;box-shadow:none!important}
 .proc-anim.in > li:nth-child(5){transition-delay:1.2s}
 .proc-anim.in > li:nth-child(6){transition-delay:1.5s}
 .proc-anim.in > li:nth-child(7){transition-delay:1.8s}
+
+/* v19: PRP 시술과정 — 스크롤을 내리는 만큼 01 → 02 → 03 → 04 가 차례로 자연스럽게 나타남.
+   섹션에 스크롤 여유(margin)를 주고 그 구간 동안 화면에 고정(sticky). */
+.process.proc-pin{height:310vh;padding:0}
+.process.proc-pin > .container{position:sticky;top:0;height:100vh;box-sizing:border-box;padding-top:80px;display:flex;flex-direction:column;justify-content:center}
+.proc-scroll > li{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.proc-scroll > li:nth-child(1){opacity:1;transform:none}
+.proc-scroll[data-s="2"] > li:nth-child(-n+3),
+.proc-scroll[data-s="3"] > li:nth-child(-n+5),
+.proc-scroll[data-s="4"] > li:nth-child(-n+7){opacity:1;transform:none}
