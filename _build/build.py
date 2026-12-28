@@ -56,6 +56,17 @@ def head(title, active):
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
+<meta name="description" content="혈액 성분을 분리·농축하는 과정을 안정적이고 효율적으로 지원하는 PRP UNI × CELL MOVER">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="REV-MED">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="혈액 성분을 분리·농축하는 과정을 안정적이고 효율적으로 지원합니다.">
+<meta property="og:url" content="https://fp221227-maker.github.io/UNICELL_HP/">
+<meta property="og:image" content="https://fp221227-maker.github.io/UNICELL_HP/assets/img/og-home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://fp221227-maker.github.io/UNICELL_HP/assets/img/og-home.jpg">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/pages.css">
 </head>
