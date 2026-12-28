@@ -257,3 +257,18 @@ document.querySelectorAll('.mk, .parts-list li').forEach(function (el) {
   }, { threshold: 0.6 });
   Array.prototype.forEach.call(nums, function (el) { el.textContent = '0'; io.observe(el); });
 })();
+
+// 홈 — 적응증 카드가 스크롤하면 하나씩 올라옴
+(function () {
+  var cards = document.querySelectorAll('.ind-card');
+  if (!cards.length || !('IntersectionObserver' in window) || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  document.documentElement.classList.add('js-reveal');
+  var io = new IntersectionObserver(function (es, o) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      o.unobserve(e.target);
+      e.target.classList.add('in');
+    });
+  }, { threshold: 0.18, rootMargin: '0px 0px -8% 0px' });
+  Array.prototype.forEach.call(cards, function (c) { io.observe(c); });
+})();

@@ -133,13 +133,13 @@ FOOT = '''
 
 # ---- 공통 섹션 (홈/PRP UNI 페이지 사이에서 위치를 옮겨 쓰는 영역) ----
 IND = [
- ("족저근막염", "아침 첫걸음에 발뒤꿈치 통증이 반복된다면<br>족저근막염을 의심해 볼 수 있습니다."),
- ("회전근개 건병증", "어깨를 움직일 때 통증과 힘 저하가 있다면<br>회전근개 건병증일 수 있습니다."),
- ("상과염 (테니스·골프 엘보)", "팔꿈치 바깥 안쪽 통증이 반복된다면 상과염일 수 있습니다.<br>PRP는 손상된 힘줄의 회복을 돕고 통증을 줄일 수 있습니다."),
- ("무릎 골관절염", "계단을 오르내릴 때 무릎 통증이 있으신가요?<br>PRP로 관절 내 염증을 완화하고 연골의 건강을 지켜줍니다."),
- ("후각 기능 저하", "감염 후 또는 원인 이상의 후각 저하로 일상의 불편을 느끼고 계신가요?<br>PRP로 후각 기능 회복을 도울 수 있습니다."),
- ("혈소판 풍부 혈장 안약 치료", "기존 치료에 반응하지 않는 난치성 안구표면 질환(안구건조증 등)에 대해<br>자가 PRP 안약으로 안구의 염증과 충혈 개선을 기대할 수 있습니다."),
- ("난치성 얇은 자궁내막", "반복 착상 실패의 원인이 되는 얇은 자궁내막,<br>PRP로 두께와 수용성을 개선해 임신 가능성을 높일 수 있습니다."),
+ ("족저근막염", "최소 3개월 이상 보존치료에 반응하지 않는<br>족저근막염 대상 자가 PRP 주사술"),
+ ("회전근개 건병증·부분파열", "3개월 이상 보존치료(진통제 등)에 반응하지 않는<br>회전근개 건병증 또는 영상검사로 확인된<br>30% 미만의 부분파열 대상 자가 PRP 주사술"),
+ ("상과염 (테니스·골프 엘보)", "상과염 대상 자가 혈소판 풍부 혈장 시술<br>(고시 2023-54)"),
+ ("무릎 골관절염", "1년 이상의 기존 치료에 반응하지 않는<br>무릎 골관절염 대상 자가 PRP 관절강내 주사"),
+ ("후각 기능 저하", "상기도 바이러스 감염 후 6개월 이상 지속된<br>후각 기능 저하(후각 감퇴·무후각) 대상<br>자가 PRP 비강내 주사"),
+ ("자가 PRP 안약", "자가 혈소판 풍부 혈장 안약 시술<br>(안구표면 대상)"),
+ ("수술 중 회전근개 파열", "회전근개봉합술이 필요한 회전근개 파열<br>(수술 중) 대상 자가 PRP 적용"),
 ]
 ICONS=["plantar-fasciitis","shoulder","elbow","knee","nose","eye","uterus"]
 import re as _re
@@ -147,15 +147,15 @@ def svg(n):
     t=open(os.path.join(ROOT,"assets/icons",n+".svg"),encoding="utf-8").read()
     return _re.sub(r'width="\d+" height="\d+" ',"",t).replace("<svg ",'<svg aria-hidden="true" ',1)
 ind_html = "".join(f'''
-      <li class="card ind-card"><span class="icon-box">{svg(ICONS[i])}</span>
-        <div><span class="ind-no">{i+1:02d}</span><h3>{t}</h3><p class="body">{d}</p></div></li>''' for i, (t, d) in enumerate(IND))
+      <li class="card ind-card"><picture class="ind-pic"><source media="(max-width:900px)" srcset="assets/img/ind-{i+1}.jpg"><img src="assets/img/ind-{i+1}-fade.jpg" alt="{t}" loading="lazy" width="800" height="600"></picture>
+        <div class="ind-txt"><span class="ind-no">{i+1:02d}</span><h3>{t}</h3><p class="body">{d}</p></div></li>''' for i, (t, d) in enumerate(IND))
 
 SOLUTION = f'''<section class="section solution">
   <div class="container">
     <div class="sec-head">
       <div class="brand-mark"><img src="assets/img/logo-uni.png" alt="PRP UNI"></div>
-      <h2>PRP UNI × Cell Mover<br>통합 혈액 치료 솔루션</h2>
-      <p class="lead">PRP UNI와 Cell Mover를 함께 사용해<br>혈액을 기반으로 손상된 부위의 회복을 돕는<br>더 정밀하고 효율적인 치료 솔루션입니다.</p>
+      <h2>PRP UNI × Cell Mover<br>통합 혈액 처리 솔루션</h2>
+      <p class="lead">PRP UNI와 Cell Mover를 함께 사용해<br>혈액 성분을 분리·농축하는 과정을<br>더 정밀하고 효율적으로 지원합니다.</p>
     </div>
   </div>
   <div class="vessel">
@@ -167,8 +167,8 @@ SOLUTION = f'''<section class="section solution">
     <img class="v-prod v-kit" src="assets/img/vessel-kit.png" alt="PRP UNI 키트">
     <img class="v-prod v-cm" src="assets/img/vessel-cm.png" alt="CELL MOVER">
     <div class="container vessel-labels">
-      <div class="v-label v-left"><span class="pill">PRP UNI</span><p class="body">자가혈에서 고농도의<br>재생 인자를 추출하는<br>PRP 시스템</p></div>
-      <div class="v-label v-right"><span class="pill">CELL MOVER</span><p class="body">추출된 성분을 활성화해<br>치료 효율을 높이는<br>세포 처리 장비</p></div>
+      <div class="v-label v-left"><span class="pill">PRP UNI</span><p class="body">자가혈에서 고농도의<br>혈소판을 분리·농축하는<br>PRP 시스템</p></div>
+      <div class="v-label v-right"><span class="pill">CELL MOVER</span><p class="body">분리된 성분의 위치를 조절해<br>처리 효율을 높이는<br>혈액 처리 보조 장비</p></div>
     </div>
   </div>
 </section>
@@ -178,8 +178,8 @@ INDICATIONS = f'''<section class="section indications">
   <div class="container">
     <div class="sec-head">
       <span class="eyebrow">PRP UNI INDICATIONS</span>
-      <h2>PRP UNI로 기대할 수 있는 <span class="em">7가지</span> 치료 효과</h2>
-      <p class="lead">자가혈 유래 PRP의 회복력을 활용해<br>다양한 근골격계 질환부터 점막 재생까지, 폭넓은 치료 효과를 기대할 수 있습니다.</p>
+      <h2>PRP 신의료기술 <span class="em">7가지</span> 적응증</h2>
+      <p class="lead">자가 혈소판 풍부 혈장(PRP)이 적용되는 신의료기술 고시 대상을 안내합니다.<br>적용 여부는 반드시 의료기관의 전문의와 상담 후 결정하시기 바랍니다.</p>
     </div>
     <div class="ind-wrap">
       <aside class="ind-visual">
@@ -213,8 +213,8 @@ HOME = f'''
   <div class="container">
     <p class="kicker">REVMED · PRODUCT COLLECTION</p>
     <img class="hero-logo" src="assets/img/logo-uni.png" alt="PRP UNI">
-    <h1><span class="ln">세포의 가능성을 다시,</span><span class="ln">더 건강한 오늘을 만듭니다.</span></h1>
-    <p class="lead">세포의 회복과 재생을 지원하는<br>안정적이고 효율적인 시술 환경을 제공합니다.</p>
+    <h1><span class="ln">정밀하게 분리하고,</span><span class="ln">안정적으로 농축합니다.</span></h1>
+    <p class="lead">혈액 성분을 분리·농축하는 과정을<br>안정적이고 효율적으로 지원합니다.</p>
     <div class="btn-row"><a class="btn btn-primary" href="{KAKAO}" target="_blank" rel="noopener"><span class="kk">{ic("chat")}</span>도입 문의하기 {ic("chev")}</a></div>
   </div>
 </section>
@@ -235,7 +235,7 @@ HOME = f'''
     <ul class="features">
       <li><span class="icon-box line">{ic("target")}</span><h3>정밀한 분리</h3><p class="body">혈소판을 효율적으로 농축하여<br>고농도 PRP 확보</p></li>
       <li><span class="icon-box line">{ic("shield")}</span><h3>안정적인 처리</h3><p class="body">검증된 시스템으로<br>일관된 품질 유지</p></li>
-      <li><span class="icon-box line">{ic("bolt")}</span><h3>효율적인 활용</h3><p class="body">간단한 구성과 표준화된 프로세스로<br>임상 효율성 향상</p></li>
+      <li><span class="icon-box line">{ic("bolt")}</span><h3>효율적인 활용</h3><p class="body">간단한 구성과 표준화된 프로세스로<br>사용 효율 향상</p></li>
     </ul>
   </div>
 </section>
@@ -245,14 +245,14 @@ HOME = f'''
     <div class="sec-head">
       <span class="eyebrow">OUR PRODUCTS</span>
       <h2>두 가지 제품, 각자의 역할</h2>
-      <p class="lead">핵심 제품을 통해 더 정밀하고 효율적인 세포 기반 솔루션을 제공합니다.</p>
+      <p class="lead">핵심 제품을 통해 더 정밀하고 효율적인 혈액 처리 솔루션을 제공합니다.</p>
     </div>
     <div class="prod-grid">
       <article class="card prod-card">
         <div class="prod-img"><img src="assets/img/prp-kit.jpg" alt="PRP UNI 키트"></div>
         <div class="prod-txt">
           <h3>PRP UNI</h3>
-          <p class="body">자가 혈소판 풍부 혈장(PRP)을 정밀하고 효율적으로 추출해 다양한 시술에 활용할 수 있도록 돕는 솔루션입니다.</p>
+          <p class="body">자가 혈소판 풍부 혈장(PRP)을 정밀하고 효율적으로 분리·농축해 의료기관에서 혈액 처리 목적으로 사용하는 솔루션입니다.</p>
           <a class="btn btn-primary" href="prp-uni.html">유니 자세히 보기 {ic("chev")}</a>
         </div>
       </article>
@@ -260,7 +260,7 @@ HOME = f'''
         <div class="prod-img"><img src="assets/img/cm-home.jpg" alt="Cell Mover"></div>
         <div class="prod-txt">
           <h3>Cell Mover</h3>
-          <p class="body">키트를 고정하고 회전 손잡이로 버피코트층을 추출부에 맞춰 PRP 추출을 돕는 보조 장비입니다.</p>
+          <p class="body">키트를 고정하고 회전 손잡이로 버피코트층을 추출부에 맞춰 PRP 분리를 돕는 보조 장비입니다.</p>
           <a class="btn btn-line" href="cell-mover.html">셀무버 자세히 보기 {ic("chev")}</a>
         </div>
       </article>
@@ -281,10 +281,10 @@ HOME = f'''
 '''
 
 # ======================= PRP UNI =======================
-STEPS = [("clip", "전문의 진료·평가", "치료 전, PRP의 적용 가능성과<br>환자 상태를 면밀히 검토합니다."),
+STEPS = [("clip", "전문의 진료·평가", "시술 전, PRP의 적용 가능성과<br>환자 상태를 면밀히 검토합니다."),
          ("tube", "자가 혈액 채취", "환자의 혈액을<br>소량 채취합니다."),
          ("spin", "PRP 분리·조제", "원심분리를 통해<br>혈소판풍부혈장을 분리합니다."),
-         ("syringe", "병변 부위 주입", "분리·조제된 PRP를<br>치료 부위에 주입합니다.")]
+         ("syringe", "병변 부위 주입", "분리·조제된 PRP를<br>병변 부위에 주입합니다.")]
 RING = '''<svg class="ring" viewBox="0 0 136 136" aria-hidden="true"><circle class="dash" cx="68" cy="68" r="63"/><path class="arc" d="M68 5 A63 63 0 0 1 131 68"/></svg>'''
 steps_html = ""
 for i, (icn, t, d) in enumerate(STEPS):
@@ -294,8 +294,8 @@ for i, (icn, t, d) in enumerate(STEPS):
         <span class="p-no">{i+1:02d}</span><h3>{t}</h3><span class="p-bar"></span><p class="sm">{d}</p></li>'''
 
 WHY = [("why-1.jpg", "글로벌 수출 기업", "PRP UNI는 국내를 넘어 해외 여러 국가에 수출되는 제품입니다. 글로벌 기준에 맞는 품질 관리 시스템 아래 제조·공급됩니다."),
-       ("why-2.jpg", "신의료기술 평가를 거친 기술", "PRP UNI가 적용되는 적응증은 국가 신의료기술평가 절차를 거친 기술입니다. 자가 혈소판풍부혈장(PRP) 등 생물학적 체제를 기반으로 하는 의료기기입니다."),
-       ("why-3.jpg", "특허기술 제품", "PRP UNI는 특허받은 기술을 바탕으로 개발된 제품입니다. 독자적인 특허 기술이 적용되어 더욱 안전하고 효과적인 결과를 제공합니다.")]
+       ("why-2.jpg", "신의료기술 평가를 거친 기술", "PRP UNI는 회전근개 건병증·부분파열, 무릎 골관절염 적응증에서 신의료기술평가 위원회 평가를 완료했습니다(2026.11 기준). 자가 혈소판풍부혈장(PRP) 등 생물학적 체제를 기반으로 하는 의료기기입니다."),
+       ("why-3.jpg", "특허기술 제품", "PRP UNI는 특허받은 기술을 바탕으로 개발된 제품입니다. 독자적인 특허 기술이 적용되어 안정적인 제품 성능을 제공합니다.")]
 why_html = "".join(f'''
       <article class="card why-card"><div class="why-img"><img src="assets/img/{im}" alt=""></div>
         <span class="why-no">0{i+1}</span><h3>{t}</h3><p class="body">{d}</p></article>''' for i, (im, t, d) in enumerate(WHY))
@@ -312,7 +312,7 @@ PRP = f'''
     <div class="sec-head">
       <span class="eyebrow">PRP PROCESS</span>
       <h2>PRP 시술과정, 이렇게 진행됩니다</h2>
-      <p class="lead">자가혈에서 유래한 혈소판을 분리·농축하여 손상된 조직의 회복을 돕는<br>PRP 치료는 아래의 단계를 안전하고 체계적으로 진행합니다.</p>
+      <p class="lead">자가혈에서 유래한 혈소판을 분리·농축하는<br>PRP 시술은 아래의 단계로 안전하고 체계적으로 진행됩니다.</p>
     </div>
     <ul class="p-steps">{steps_html}</ul>
   </div>
@@ -360,7 +360,7 @@ PRP = f'''
 ''' + INFO
 
 # ======================= CELL MOVER =======================
-FEAT = [("lock", "견고한 키트 고정", "홀더가 PRP UNI 키트를 상·하부로 단단히 고정해 추출 중에도 키트가 움직이지 않습니다."),
+FEAT = [("lock", "견고한 키트 고정", "홀더가 PRP UNI 키트를 상·하부로 단단히 고정해 사용 중에도 키트가 움직이지 않습니다."),
         ("rotate", "정밀한 위치 조절", "회전 손잡이로 Bottom cover를 회전시켜 버피코트층을 추출부 높이까지 정밀하게 맞춥니다."),
         ("level", "안정적인 거치", "약 3.2kg의 본체와 넓은 하단 받침으로 평평한 작업대 위에서 흔들림 없이 사용할 수 있습니다.")]
 feat_html = "".join(f'''
@@ -373,7 +373,7 @@ MODES=[("LIGHT PRP","혈소판 조절 혈장","버피 코트(Buffy coat)층의 �
        ("RICH PRP","혈소판 고농축물","버피 코트(Buffy Coat) 전체<br>혼합 : 버피코트층 전체를 혈장에<br>혼합하여 혈소판 회수량을<br>극대화한 고농축 혈장 산물을<br>얻을 수 있습니다.","버피코트(buffy coat)층 전체를<br>플라즈마 챔버로 이동")]
 AFTER_VID = '''<video class="mode-vid autovid" autoplay muted loop playsinline preload="metadata" poster="assets/vid/cm-after.jpg" aria-label="Cell Mover 사용 후 버피코트 이동 영상"><source src="assets/vid/cm-after.webm" type="video/webm"><source src="assets/vid/cm-after.mp4" type="video/mp4"></video>'''
 mode_html="".join(f'''
-      <article class="mode-card"><img src="assets/img/mode-{k+1}.jpg" alt="{t} 추출 예시">{AFTER_VID if k==1 else ""}
+      <article class="mode-card"><img src="assets/img/mode-{k+1}.jpg" alt="{t} 분리 예시">{AFTER_VID if k==1 else ""}
         <div class="mode-txt"><span class="mode-tag">{"Cell Mover 사용 전" if k==0 else "Cell Mover 사용 후"}</span><h3 class="mode-title">{t}</h3><p class="mode-sub">{sub}</p><span class="mode-bar"></span><p class="mode-body">{b}</p></div>
         <p class="mode-cap">{c}</p></article>''' for k,(t,sub,b,c) in enumerate(MODES))
 
@@ -390,7 +390,7 @@ HOW = [("step/step1-2.jpg", "④ 조임 손잡이를 <b>OPEN</b> 방향으로 �
        ("step/step3.jpg", "Plate 면까지 내려가도록 끝까지 밀어 내리고, 그 상태를 유지합니다.<span class=\"warn\">손을 놓으면 ② 받침대가 튀어 올라 버피코트 층이 깨질 수 있습니다.</span>", None),
        ("step/step4-2.jpg", "추출부 방향이 오른쪽인지 확인한 뒤, ④ 조임 손잡이를 <b>CLOSE</b> 방향으로 돌려 ① 홀더를 조여 키트를 고정합니다.", "step/step4-1.jpg"),
        ("step/step5-2.jpg", "⑤ 회전 손잡이를 <b>UP</b> 방향으로 돌려 버피코트가 추출부까지 올라오도록 위치를 조정합니다.", "step/step5-1.jpg"),
-       ("step/step6.jpg", "장비가 밀리지 않게 잡고, 주사기 바늘을 키트의 추출부에 삽입하여 PRP를 추출합니다.", None),
+       ("step/step6.jpg", "장비가 밀리지 않게 잡고, 주사기 바늘을 키트의 추출부에 삽입하여 PRP를 채취합니다.", None),
        ("step/step7-2.jpg", "키트를 위에서 누르며 ④ 조임 손잡이를 <b>OPEN</b> 방향으로 돌려 홀더를 벌린 후 키트를 꺼냅니다.", "step/step7-1.jpg")]
 how_html = ""
 for i, (im, d, dial) in enumerate(HOW):
@@ -411,7 +411,7 @@ spec_html = "".join(f"<tr><th>{k}</th><td>{v}</td></tr>" for k, v in SPEC)
 CAU = [("drop", "오염 방지", [("교차 오염 방지", "사용 전후 장비 표면(특히 받침대 및 홀더 부위)을 적절한 소독제(예: 70% 이소프로필 알코올)로 소독하여 <span class=\"em\">샘플 간 교차 오염을 방지</span>하십시오.")]),
        ("level", "거치 및 거치대(탁자) 환경", [
            ("평평하고 안정된 수평면 설치", "장비(중량 약 3.2kg)의 전도를 막기 위해 진동이 없고 평평하며 견고한 탁자/테이블 위에 설치하여 사용하십시오."),
-           ("미끄럼 및 낙하 방지", "장비 바닥면의 고무 발(Feet)이나 받침대에 이물질이나 오염이 없도록 유지하십시오. PRP 추출 및 손잡이 조작 시 한 손으로 장비 본체를 안정적으로 잡고 조작하십시오."),
+           ("미끄럼 및 낙하 방지", "장비 바닥면의 고무 발(Feet)이나 받침대에 이물질이나 오염이 없도록 유지하십시오. PRP 채취 및 손잡이 조작 시 한 손으로 장비 본체를 안정적으로 잡고 조작하십시오."),
            ("보관 및 작업 환경 조건 준수", "직사광선, 습기, 높은 열원 부근을 피하고, 규정된 온도(-10℃~40℃) 및 습도(20%~80%) 범위 내에서 사용 및 보관하십시오.")]),
        ("tool", "기계적 조작 및 유지보수", [
            ("무리한 힘 가하기 금지", "조임 손잡이 및 회전 손잡이는 정해진 방향(OPEN/CLOSE, UP/DOWN)을 확인하고, 무리한 힘을 가하여 회전시키지 마십시오. (부품 파손 및 키트 변형 원인)"),
@@ -431,7 +431,7 @@ CM = f'''
     <div class="cm-hero-txt">
       <h1 class="cm-title">CELL MOVER</h1>
       <span class="cm-line"></span>
-      <p class="cm-sub">카트로 고정하고, 회전 순환방식으로<br>더 부드러움과 피부 조직에 사용</p>
+      <p class="cm-sub">키트를 견고히 고정하고, 회전 조작으로<br>버피코트층 위치를 정밀하게 조절합니다</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="{KAKAO}" target="_blank" rel="noopener"><span class="kk">{ic("chat")}</span>도입 문의하기 {ic("chev")}</a>
         <a class="btn btn-line" href="#howto">사용 방법 보기 {ic("chev").replace('d="M9 6l6 6-6 6"','d="M6 9l6 6 6-6"')}</a>
@@ -444,8 +444,8 @@ CM = f'''
   <div class="container">
     <div class="sec-head">
       <span class="eyebrow">KEY FEATURES</span>
-      <h2>PRP 추출을 더 안정적으로</h2>
-      <p class="lead">CELL MOVER는 PRP UNI 키트를 고정하고 버피코트층의 위치를 조절해<br>추출 과정을 더 간편하고 정확하게 돕습니다.</p>
+      <h2>PRP 분리를 더 안정적으로</h2>
+      <p class="lead">CELL MOVER는 PRP UNI 키트를 고정하고 버피코트층의 위치를 조절해<br>분리 과정을 더 간편하고 정확하게 돕습니다.</p>
     </div>
     <div class="feat-grid">{feat_html}
     </div>
@@ -475,7 +475,7 @@ CM = f'''
     <div class="sec-head">
       <span class="eyebrow">HOW TO USE</span>
       <h2>사용 방법</h2>
-      <p class="lead">7단계로 키트를 고정하고 PRP를 추출합니다.</p>
+      <p class="lead">7단계로 키트를 고정하고 PRP를 분리합니다.</p>
     </div>
     <div class="how-grid">{how_html}
     </div>
