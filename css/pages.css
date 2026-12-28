@@ -439,3 +439,17 @@ font font{background:none!important;box-shadow:none!important}
 @media (prefers-reduced-motion:reduce){.hero-home .ring-fx{display:none}}
 @keyframes ringSpin{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
 @media (max-width:760px){.hero-home .ring-fx{height:340px}}
+
+/* ================= v13 ================= */
+/* 통합 솔루션 라벨 박스 2개: 가로·세로 동일, 텍스트 중앙 정렬 */
+.v-label{width:260px;height:190px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.v-left,.v-right{text-align:center}
+.v-label .body{text-align:center}
+@media (max-width:1100px){.v-label{width:230px;height:180px}}
+/* CELL MOVER 핵심 기능 영상: 왼쪽(글씨 쪽) 경계를 흰색 그라데이션으로 자연스럽게 지움 — 제품은 가리지 않음(왼쪽 30%까지만) */
+.feat-vid{position:relative;background:#fff}
+.feat-vid::before{content:"";position:absolute;left:-1px;top:0;bottom:0;width:32%;z-index:2;pointer-events:none;
+  background:linear-gradient(to right,#fff 0%,#fff 8%,rgba(255,255,255,.75) 30%,rgba(255,255,255,.3) 62%,rgba(255,255,255,0) 100%)}
+
+/* v13: 홈 히어로 배경이 링이 돌아가는 영상(제품·받침대는 기존 위치 그대로 합성). 이전 이미지 방식은 커밋 a6d773e */
+.hero-home video.bg{background:#f6eeee}
