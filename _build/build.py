@@ -201,7 +201,7 @@ HOME = f'''
   <div class="container">
     <p class="kicker">REVMED · PRODUCT COLLECTION</p>
     <img class="hero-logo" src="assets/img/logo-uni.png" alt="PRP UNI">
-    <h1>세포의 가능성을 다시,<br>더 건강한 오늘을 만듭니다.</h1>
+    <h1><span class="ln">세포의 가능성을 다시,</span><span class="ln">더 건강한 오늘을 만듭니다.</span></h1>
     <p class="lead">세포의 회복과 재생을 지원하는<br>안정적이고 효율적인 시술 환경을 제공합니다.</p>
     <div class="btn-row"><a class="btn btn-primary" href="{KAKAO}" target="_blank" rel="noopener"><span class="kk">{ic("chat")}</span>도입 문의하기 {ic("chev")}</a></div>
   </div>

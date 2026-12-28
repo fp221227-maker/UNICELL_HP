@@ -224,3 +224,20 @@ document.querySelectorAll('.mk, .parts-list li').forEach(function (el) {
   }, { threshold: 0.35 });
   Array.prototype.forEach.call(vids, function (v) { io.observe(v); });
 })();
+
+// PRP UNI — 선택 이유 카드 번호(01·02·03) 카운트업
+(function () {
+  var nums = document.querySelectorAll('.why-no');
+  if (!nums.length || !('IntersectionObserver' in window) || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  var io = new IntersectionObserver(function (es, o) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var el = e.target, to = parseInt(el.getAttribute('data-n'), 10), t0 = null;
+      o.unobserve(el);
+      function step(t) { if (!t0) t0 = t; var p = Math.min(1, (t - t0) / 900); el.textContent = pad(Math.round(to * (1 - Math.pow(1 - p, 3)))); if (p < 1) requestAnimationFrame(step); }
+      requestAnimationFrame(step);
+    });
+  }, { threshold: 0.6 });
+  Array.prototype.forEach.call(nums, function (el) { el.setAttribute('data-n', parseInt(el.textContent, 10)); el.textContent = '00'; io.observe(el); });
+})();

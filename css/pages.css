@@ -369,3 +369,24 @@ font font{background:none!important;box-shadow:none!important}
 }
 /* 번역(영문 등)으로 글이 길어져도 제품을 가리지 않도록 홈 히어로 글 폭 제한 */
 @media (min-width:761px){.hero-home h1,.hero-home .lead{max-width:600px}}
+
+/* ================= v09 ================= */
+/* CELL MOVER 핵심 기능: 영상이 테두리 박스 안을 꽉 채움 (카드 안쪽 여백 0, 영상은 박스 우측 전체) */
+.feat-row{padding:0;overflow:hidden;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:0;align-items:stretch}
+.feat-txt{justify-content:center;padding:var(--pad) 40px var(--pad) 56px}
+.feat-vid{border-radius:0;aspect-ratio:16/9;min-height:100%}
+@media (max-width:900px){.feat-row{grid-template-columns:1fr}.feat-txt{padding:var(--pad)}}
+
+/* 홈 히어로: 문구가 차례로 나타남 (끄려면 이 블록 삭제 — v08-stable 태그로도 복원 가능) */
+@keyframes heroIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+  .hero-home .container>*{opacity:0;animation:heroIn .8s cubic-bezier(.2,.7,.2,1) forwards}
+  .hero-home .kicker{animation-delay:.10s}
+  .hero-home .hero-logo{animation-delay:.30s}
+  .hero-home h1{opacity:1;animation:none}
+  .hero-home h1 .ln{display:block;opacity:0;animation:heroIn .8s cubic-bezier(.2,.7,.2,1) forwards}
+  .hero-home h1 .ln:nth-child(1){animation-delay:.55s}
+  .hero-home h1 .ln:nth-child(2){animation-delay:.85s}
+  .hero-home .lead{animation-delay:1.20s}
+  .hero-home .btn-row{animation-delay:1.45s}
+}
