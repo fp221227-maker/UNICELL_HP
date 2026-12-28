@@ -451,3 +451,7 @@ font font{background:none!important;box-shadow:none!important}
 .v-label{position:absolute;overflow:visible}
 @media (max-width:1100px){.v-left{right:calc(71.7% + 30px);top:calc(18.3% - 90px)}.v-right{left:calc(70.1% + 30px);top:calc(40% - 90px)}}
 @media (max-width:1100px){.v-label{padding:18px 12px}.v-label .body{font-size:14.5px;letter-spacing:-.03em;white-space:nowrap}}
+
+/* v17: 혈관 GIF 영상 전체 투명도를 낮춰 앞의 제품이 더 잘 보이게 (제품 이미지는 그대로) */
+.v-stage{background:#fff}
+.v-stage video.v-bg{opacity:.55}
