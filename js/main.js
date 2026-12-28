@@ -272,3 +272,11 @@ document.querySelectorAll('.mk, .parts-list li').forEach(function (el) {
   }, { threshold: 0.18, rootMargin: '0px 0px -8% 0px' });
   Array.prototype.forEach.call(cards, function (c) { io.observe(c); });
 })();
+
+// PRP UNI — 시술과정 01→04 가 스크롤하면 순서대로 등장 (문구는 그대로, 효과만)
+(function () {
+  var box = document.querySelector('.p-steps');
+  if (!box || !('IntersectionObserver' in window) || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  box.classList.add('proc-anim');
+  new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { box.classList.add('in'); o.disconnect(); } }, { threshold: 0.4 }).observe(box);
+})();

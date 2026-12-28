@@ -455,3 +455,17 @@ font font{background:none!important;box-shadow:none!important}
 /* v17: 혈관 GIF 영상 전체 투명도를 낮춰 앞의 제품이 더 잘 보이게 (제품 이미지는 그대로) */
 .v-stage{background:#fff}
 .v-stage video.v-bg{opacity:.55}
+
+/* v18: PRP UNI 히어로 — 1.png 전체가 잘리지 않도록 이미지 비율(3572:1120) 그대로 표시 */
+.hero.hero-prp{height:auto;aspect-ratio:3572/1120}
+.hero-prp .bg{object-position:center center}
+
+/* v18: PRP 시술과정 01→04 순차 등장 (스크롤로 보이면 왼쪽부터 차례로) */
+.proc-anim > li{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.proc-anim.in > li{opacity:1;transform:none}
+.proc-anim.in > li:nth-child(2){transition-delay:.3s}
+.proc-anim.in > li:nth-child(3){transition-delay:.6s}
+.proc-anim.in > li:nth-child(4){transition-delay:.9s}
+.proc-anim.in > li:nth-child(5){transition-delay:1.2s}
+.proc-anim.in > li:nth-child(6){transition-delay:1.5s}
+.proc-anim.in > li:nth-child(7){transition-delay:1.8s}
