@@ -210,6 +210,16 @@ VIDEO_IFRAME = "" if ART else '<iframe src="https://www.youtube.com/embed/De8Fbk
 HOME = f'''
 <section class="hero hero-home">
   <img class="bg" src="assets/img/home-hero-banner.jpg" alt="PRP UNI 키트와 CELL MOVER">
+  <svg class="ring-fx" viewBox="0 0 3840 1622" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
+    <defs>
+      <mask id="ringMask" maskUnits="userSpaceOnUse" x="0" y="0" width="3840" height="1622"><image href="assets/img/ring-mask.png" x="0" y="0" width="3840" height="1622"/></mask>
+      <filter id="ringBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="40"/></filter>
+    </defs>
+    <g mask="url(#ringMask)"><g transform="translate(2635.6 787.2) rotate(73)" fill="none" stroke-linecap="round" filter="url(#ringBlur)">
+      <ellipse class="ring-glint g1" rx="386.7" ry="1006.5" pathLength="100" stroke="#fff" stroke-width="360"/>
+      <ellipse class="ring-glint g2" rx="386.7" ry="1006.5" pathLength="100" stroke="#FF8F4A" stroke-width="420"/>
+    </g></g>
+  </svg>
   <div class="container">
     <p class="kicker">REVMED · PRODUCT COLLECTION</p>
     <img class="hero-logo" src="assets/img/logo-uni.png" alt="PRP UNI">
@@ -394,9 +404,10 @@ HOW = [("step/step1-2.jpg", "④ 조임 손잡이를 <b>OPEN</b> 방향으로 �
        ("step/step7-2.jpg", "키트를 위에서 누르며 ④ 조임 손잡이를 <b>OPEN</b> 방향으로 돌려 홀더를 벌린 후 키트를 꺼냅니다.", "step/step7-1.jpg")]
 how_html = ""
 for i, (im, d, dial) in enumerate(HOW):
+    vid_html = (f'<video class="autovid step-vid" autoplay muted loop playsinline preload="metadata" poster="assets/vid/cm-step-{i+1}.jpg" aria-label="STEP {i+1:02d} 영상"><source src="assets/vid/cm-step-{i+1}.webm" type="video/webm"><source src="assets/vid/cm-step-{i+1}.mp4" type="video/mp4"></video>' if i < 6 else "")
     dial_html = f'<img class="dial{" dial-r" if i == 0 else ""}" src="assets/img/{dial}" alt="">' if dial else ""
     how_html += f'''
-      <article class="card how-card"><div class="how-img"><img{' class="photo"' if i < 7 else ''} src="assets/img/{im}" alt="STEP {i+1:02d}">{dial_html}</div>
+      <article class="card how-card"><div class="how-img"><img{' class="photo"' if i < 7 else ''} src="assets/img/{im}" alt="STEP {i+1:02d}">{vid_html}{dial_html}</div>
         <div class="how-txt"><span class="step">STEP {i+1:02d}</span><p class="body">{d}</p></div></article>'''
 how_html += f'''
       <article class="card how-card how-cta"><div class="how-txt"><span class="step">HELP</span>
