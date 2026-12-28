@@ -453,3 +453,15 @@ font font{background:none!important;box-shadow:none!important}
 
 /* v13: 홈 히어로 배경이 링이 돌아가는 영상(제품·받침대는 기존 위치 그대로 합성). 이전 이미지 방식은 커밋 a6d773e */
 .hero-home video.bg{background:#f6eeee}
+
+/* v14: 설명 박스가 제품을 가리지 않도록 제품 가장자리 기준으로 배치 + 제품 쪽으로 1px 주황 연결선
+   (키트 가로 28.3~39.7%, CELL MOVER 가로 45.9~70.1% — vessel 폭 기준) */
+.vessel-labels{left:0;right:0;width:auto;max-width:none;transform:none;padding:0}
+.v-left{left:auto;right:calc(71.7% + 38px);top:calc(18.3% - 95px)}
+.v-right{right:auto;left:calc(70.1% + 38px);top:calc(40% - 95px)}
+.v-label{position:absolute;overflow:visible}
+.v-label::after{content:"";position:absolute;top:50%;width:38px;height:1px;background:var(--orange)}
+.v-left::after{left:100%}
+.v-right::after{right:100%}
+@media (max-width:1100px){.v-left{right:calc(71.7% + 30px);top:calc(18.3% - 90px)}.v-right{left:calc(70.1% + 30px);top:calc(40% - 90px)}.v-label::after{width:30px}}
+@media (max-width:1100px){.v-label{padding:18px 12px}.v-label .body{font-size:14.5px;letter-spacing:-.03em;white-space:nowrap}}
