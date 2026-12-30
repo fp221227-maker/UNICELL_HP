@@ -385,7 +385,7 @@ MODES=[("LIGHT PRP","혈소판 조절 혈장","버피 코트(Buffy coat)층의 �
 AFTER_VID = '''<video class="mode-vid autovid" autoplay muted loop playsinline preload="metadata" poster="assets/vid/cm-after.jpg" aria-label="Cell Mover 사용 후 버피코트 이동 영상"><source src="assets/vid/cm-after.webm" type="video/webm"><source src="assets/vid/cm-after.mp4" type="video/mp4"></video>'''
 mode_html="".join(f'''
       <article class="mode-card"><img src="assets/img/mode-{k+1}.jpg" alt="{t} 분리 예시">{AFTER_VID if k==1 else ""}
-        <div class="mode-txt"><span class="mode-tag">{"Cell Mover 사용 전" if k==0 else "Cell Mover 사용 후"}</span><h3 class="mode-title">{t}</h3><p class="mode-sub">{sub}</p><span class="mode-bar"></span><p class="mode-body">{b}</p></div>
+        <div class="mode-txt"><div class="mode-head"><span class="mode-tag">{"Cell Mover 사용 전" if k==0 else "Cell Mover 사용 후"}</span><h3 class="mode-title">{t}</h3><p class="mode-sub">{sub}</p></div><span class="mode-bar"></span><p class="mode-body">{b}</p></div>
         <p class="mode-cap">{c}</p></article>''' for k,(t,sub,b,c) in enumerate(MODES))
 
 PARTS = [("홀더", "키트가 움직이지 않게 고정", 40.5, 23.5),

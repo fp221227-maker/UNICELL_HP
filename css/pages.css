@@ -472,3 +472,61 @@ font font{background:none!important;box-shadow:none!important}
 
 /* v20: CELL MOVER — 턴어라운드 카드와 사용 전/후 카드 사이 간격 확대 */
 .turn-card + .mode-grid{margin-top:var(--sec-py)}  /* 사용 전/후 카드 아래 섹션 여백(--sec-py)과 동일 */
+
+/* v24: 모바일 최적화 — 아래는 모두 좁은 화면(미디어쿼리) 안에서만 적용되며 PC 화면에는 영향 없음 */
+/* 사용 전/후 카드: 글자가 원형 확대컷·제품을 가리지 않도록, 이미지 위에는 제목만 두고 설명은 이미지 아래로 */
+@media (max-width:600px){
+  .mode-card{display:flex;flex-direction:column}
+  .mode-txt{display:contents}
+  .mode-head{position:absolute;left:7%;top:5.5%;width:54%;z-index:2}
+  .mode-tag{font-size:12px;padding:4px 12px;margin-bottom:10px}
+  .mode-title{font-size:30px}
+  .mode-sub{font-size:13px;margin-top:6px}
+  .mode-bar{display:none}
+  .mode-body{padding:20px 24px 0;font-size:14px;line-height:1.7}
+  .mode-cap{position:static;width:auto;margin:14px 24px 24px;padding:12px 16px;font-size:13px}
+  .turn-card{padding:28px 16px}
+}
+@media (max-width:760px){
+  .prod-grid>*,.why-grid>*,.feat-grid>*,.cau-grid>*,.how-grid>*,.dev-grid>*,.info-grid>*{min-width:0}
+  .brand-mark{gap:16px;max-width:100%}
+  .brand-mark::before,.brand-mark::after{width:32px;flex:none}
+  .brand-mark img{height:auto;max-height:64px;min-width:0;max-width:100%}
+  .parts-hint{overflow-wrap:anywhere}
+  /* 섹션 제목 장식선·간격 */
+  .eyebrow{gap:12px;font-size:13px}
+  .eyebrow::before,.eyebrow::after{width:28px;flex:none}
+  .glance-title{gap:10px;white-space:nowrap}
+  .glance-title .ko{margin-right:6px}
+  .glance-title::before,.glance-title::after{width:24px;flex:none}
+  .hero .kicker{gap:12px;font-size:11px;letter-spacing:.04em;white-space:nowrap}
+  .hero .kicker::after{width:auto;flex:1;min-width:16px}
+  /* 푸터 사업자 정보: 줄 끝에 구분선이 매달리지 않게 */
+  .f-info .sep{width:14px;height:0;background:none;margin:0}
+  /* 도입 상담 카드 */
+  .info-card{gap:16px;padding:24px 20px}
+  .info-card .icon-box{width:56px;height:56px;flex:none}
+  .info-card .txt{padding-left:16px;min-width:0}
+  /* PRP UNI 제품 정보 표: 가로로 넘치지 않게 '항목 | 내용' 줄로 */
+  .dev-table table,.dev-table tbody{display:block;width:100%}
+  .dev-table tr{display:grid;grid-template-columns:92px minmax(0,1fr)}
+  .dev-table th,.dev-table td{display:block;width:auto;min-width:0;padding:14px 12px;overflow-wrap:anywhere}
+  .dev-table td[colspan]{grid-column:2}
+  .dev-table tr:first-child th:nth-child(n+3),.dev-table tr:first-child td:nth-child(n+3){border-top:0}
+  .badges{flex-wrap:wrap}
+  /* CELL MOVER 제품 구성·제원 */
+  .parts-wrap>*,.spec-wrap>*{min-width:0}
+  .parts-img{padding:16px}
+  .pi{height:auto;width:100%;max-width:340px}
+  .parts-list li{grid-template-columns:32px minmax(0,1fr);gap:4px 12px;padding:16px 10px}
+  .parts-list .num{grid-row:span 2}
+  .parts-list li .sm{grid-column:2}
+  .spec-table th{width:104px}
+  .spec-img img{height:auto;max-width:100%}
+}
+/* 터치 기기: 마우스 전용 돋보기·안내 문구는 숨김 */
+@media (hover:none),(pointer:coarse){
+  .lens{display:none}
+  .pi{cursor:default}
+  .parts-hint{display:none}
+}
