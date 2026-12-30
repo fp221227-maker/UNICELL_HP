@@ -530,3 +530,12 @@ font font{background:none!important;box-shadow:none!important}
   .pi{cursor:default}
   .parts-hint{display:none}
 }
+
+/* v25: 모바일 — 사용 후 원형 영상이 이미지 속 원 위치에 오도록 (카드 아래에 설명이 붙어 카드 높이가 늘어난 만큼 보정. 이미지 비율 835:1244) */
+@media (max-width:600px){
+  .mode-vid{top:calc((100vw - 48px) * 1.4898 * .4598)}
+  .mode-card{container-type:inline-size}
+}
+@supports (width:1cqw){
+  @media (max-width:600px){ .mode-vid{top:calc(100cqw * 1.4898 * .4598)} }
+}
